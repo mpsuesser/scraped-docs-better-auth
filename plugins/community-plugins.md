@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/community-plugins
 title: "Community Plugins"
 description: ""
-access_date: 2026-11-17T18:37:10.016Z
-current_date: 2026-11-17T18:37:10.016Z
+access_date: 2026-12-02T19:33:48.230Z
+current_date: 2026-12-02T19:33:48.230Z
 ---
 
 Community-built plugins that extend Better Auth.
@@ -16,7 +16,7 @@ To create your own custom plugin, get started by reading our [Create your first 
 
 ## Browse Community Plugins
 
-Showing 52 of 52 plugins
+Showing 53 of 53 plugins
 
 |  | Description |
 | --- | --- |
@@ -72,3 +72,4 @@ Showing 52 of 52 plugins
 | [better-auth-trustware](https://github.com/danielmerja/better-auth-trustware)    [![Daniel Merja](https://github.com/danielmerja.png) Daniel Merja](https://github.com/danielmerja) | Crypto billing for Better Auth, settled through Trustware: subscriptions with renewal invoices and grace periods, one-time purchases, prorated plan changes, trials, organization billing, and feature and limit access control. |
 |  | Hosted mock OAuth provider for development, E2E tests, CI and coding agents. Drop-in mocks of the Google, GitHub, Microsoft, Apple, Discord, LinkedIn, X and Facebook providers, so app code and the real token exchange stay unchanged, with no app registration or real accounts. |
 | [@mailkite/better-auth-inbox](https://github.com/mailkite/mailkite-better-auth-inbox)    [![MailKite](https://github.com/mailkite.png) MailKite](https://github.com/mailkite) | Give your app a real mailbox. Receive inbound email as signature-verified webhooks, then list, read, thread and reply through session-scoped endpoints — scoped per user or per organization. |
+| [@seereal/better-auth](https://github.com/SeeReal-email/integrations/tree/main/better-auth)    [![SeeReal](https://github.com/SeeReal-email.png) SeeReal](https://github.com/SeeReal-email) | Blocks disposable, undeliverable and mistyped emails at sign-up, magic link, email OTP and change email using the SeeReal API. Fails open if the API is slow or down. |
