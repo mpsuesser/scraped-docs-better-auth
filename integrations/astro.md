@@ -2,59 +2,84 @@
 url: https://better-auth.com/llms.txt/docs/integrations/astro
 title: "Astro"
 description: ""
-access_date: 2026-12-06T05:24:01.825Z
-current_date: 2026-12-06T05:24:01.825Z
+access_date: 2026-12-06T05:30:55.409Z
+current_date: 2026-12-06T05:30:55.409Z
 ---
+
+# Astro Integration (/docs/integrations/astro)
 
 Integrate Better Auth with Astro.
 
+
+
 Better Auth comes with first class support for Astro. This guide will show you how to integrate Better Auth with Astro.
 
-Before you start, make sure you have a Better Auth instance configured. If you haven't done that yet, check out the [installation](https://better-auth.com/docs/installation).
+Before you start, make sure you have a Better Auth instance configured. If you haven't done that yet, check out the [installation](/docs/installation).
 
-### Mount the handler
-
+## ### Mount the handler
 To enable Better Auth to handle requests, we need to mount the handler to a catch all API route. Create a file inside `/pages/api/auth` called `[...all].ts` and add the following code:
 
-```
+```ts title="pages/api/auth/[...all].ts"
 import { auth } from "~/auth";
 import type { APIRoute } from "astro";
 
 export const ALL: APIRoute = async (ctx) => {
-    // If you want to use rate limiting, make sure to set the 'x-forwarded-for' header to the request headers from the context
-    // ctx.request.headers.set("x-forwarded-for", ctx.clientAddress);
-    return auth.handler(ctx.request);
+	// If you want to use rate limiting, make sure to set the 'x-forwarded-for' header to the request headers from the context
+	// ctx.request.headers.set("x-forwarded-for", ctx.clientAddress);
+	return auth.handler(ctx.request);
 };
 ```
 
-## Create a client
+> You can change the path on your better-auth configuration but it's recommended to keep it as `/api/auth/[...all]`
 
+## ## Create a client
 Astro supports multiple frontend frameworks, so you can easily import your client based on the framework you're using.
 
 If you're not using a frontend framework, you can still import the vanilla client.
 
+
 #### vanilla
+
+```ts title="lib/auth-client.ts"
+import { createAuthClient } from "better-auth/client"
+export const authClient =  createAuthClient()
+```
 
 #### react
 
-```
+```ts title="lib/auth-client.ts"
 import { createAuthClient } from "better-auth/react"
 export const authClient =  createAuthClient()
 ```
 
 #### vue
 
+```ts title="lib/auth-client.ts"
+import { createAuthClient } from "better-auth/vue"
+export const authClient =  createAuthClient()
+```
+
 #### svelte
+
+```ts title="lib/auth-client.ts"
+import { createAuthClient } from "better-auth/svelte"
+export const authClient =  createAuthClient()
+```
 
 #### solid
 
-## Auth Middleware
+```ts title="lib/auth-client.ts"
+import { createAuthClient } from "better-auth/solid"
+export const authClient =  createAuthClient()
+```
 
-### Astro Locals types
 
+## ## Auth Middleware
+## ### Astro Locals types
 To have types for your Astro locals, you need to set it inside the `env.d.ts` file.
 
-```
+```ts title="env.d.ts"
+
 /// <reference path="../.astro/types.d.ts" />
 
 declare namespace App {
@@ -66,11 +91,10 @@ declare namespace App {
 }
 ```
 
-### Middleware
-
+## ### Middleware
 To protect your routes, you can check if the user is authenticated using the `getSession` method in middleware and set the user and session data using the Astro locals with the types we set before. Start by creating a `middleware.ts` file in the root of your project and follow the example below:
 
-```
+```ts title="middleware.ts"
 import { auth } from "@/auth";
 import { defineMiddleware } from "astro:middleware";
 
@@ -92,11 +116,10 @@ export const onRequest = defineMiddleware(async (context, next) => {
 });
 ```
 
-### Getting session on the server inside.astro file
-
+## ### Getting session on the server inside `.astro` file
 You can use `Astro.locals` to check if the user has session and get the user data from the server side. Here is an example of how you can get the session inside an `.astro` file:
 
-```
+```astro
 ---
 import { UserCard } from "@/components/user-card";
 
