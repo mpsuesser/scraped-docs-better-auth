@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/community-plugins
 title: "Community Plugins"
 description: ""
-access_date: 2026-12-02T19:33:48.230Z
-current_date: 2026-12-02T19:33:48.230Z
+access_date: 2026-12-06T13:08:47.833Z
+current_date: 2026-12-06T13:08:47.833Z
 ---
 
 Community-built plugins that extend Better Auth.
@@ -49,7 +49,7 @@ Showing 53 of 53 plugins
 | [better-auth-audit-logs](https://github.com/ejirocodes/better-auth-audit-logs)    [![ejirocodes](https://github.com/ejirocodes.png) ejirocodes](https://github.com/ejirocodes) | Audit log plugin for Better Auth. Auto-captures auth events with severity inference, PII redaction, custom storage backends, and retention policies. |
 | [better-near-auth](https://github.com/elliotBraem/better-near-auth)    [![efiz.near](https://github.com/elliotBraem.png) efiz.near](https://github.com/elliotBraem) | Sign in with NEAR plugin with built-in gasless relay for on-chain delegate actions. |
 | [ton-better-auth](https://github.com/mhbdev/ton-better-auth)    [![mhbdev](https://github.com/mhbdev.png) mhbdev](https://github.com/mhbdev) |  |
-| [@dbsc-toolkit/better-auth](https://www.npmjs.com/package/@dbsc-toolkit/better-auth)    [![SulimanAbdulrazzaq](https://github.com/SulimanAbdulrazzaq.png) SulimanAbdulrazzaq](https://github.com/SulimanAbdulrazzaq) | Device Bound Session Credentials (DBSC) — binds sessions to a device-resident key so a stolen cookie can't be replayed from another machine. Native binding via TPM or Secure Enclave on Chromium 145+, with a Web Crypto polyfill for Firefox, Safari, and older Chromium. |
+| [@dbsc-toolkit/better-auth](https://github.com/SulimanAbdulrazzaq/dbsc-toolkit)    [![SulimanAbdulrazzaq](https://github.com/SulimanAbdulrazzaq.png) SulimanAbdulrazzaq](https://github.com/SulimanAbdulrazzaq) | Device Bound Session Credentials (DBSC) — binds sessions to a device-resident key so a stolen cookie can't be replayed from another machine. Native binding via TPM or Secure Enclave on Chromium 145+, with a Web Crypto polyfill for Firefox, Safari, and older Chromium. |
 | [@marinedotsh/better-auth-referral](https://github.com/marinedotsh/better-auth-referral)    [![Shivam Gupta](https://github.com/shivamrun.png) Shivam Gupta](https://github.com/shivamrun) | A Better Auth plugin for adding user referrals to your app. |
 | [@amank-root/better-auth-razorpay](https://github.com/Amank-root/better-auth-razorpay)    [![Aman Kushwaha](https://github.com/Amank-root.png) Aman Kushwaha](https://github.com/Amank-root) | Full Razorpay integration plugin for Better Auth — subscriptions, one-time payments, invoices, refunds, customers, add-ons, items, and webhook handling. |
 | [better-auth-instagram](https://github.com/rajatsandeepsen/better-auth-instagram)    [![Rajat Sandeep](https://github.com/rajatsandeepsen.png) Rajat Sandeep](https://github.com/rajatsandeepsen) | Instagram Provider for Better Auth |
