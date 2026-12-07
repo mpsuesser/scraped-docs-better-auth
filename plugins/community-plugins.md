@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/community-plugins
 title: "Community Plugins"
 description: ""
-access_date: 2026-12-06T13:08:47.833Z
-current_date: 2026-12-06T13:08:47.833Z
+access_date: 2026-12-07T16:44:10.713Z
+current_date: 2026-12-07T16:44:10.713Z
 ---
 
 Community-built plugins that extend Better Auth.
@@ -16,7 +16,7 @@ To create your own custom plugin, get started by reading our [Create your first 
 
 ## Browse Community Plugins
 
-Showing 53 of 53 plugins
+Showing 54 of 54 plugins
 
 |  | Description |
 | --- | --- |
@@ -73,3 +73,4 @@ Showing 53 of 53 plugins
 |  | Hosted mock OAuth provider for development, E2E tests, CI and coding agents. Drop-in mocks of the Google, GitHub, Microsoft, Apple, Discord, LinkedIn, X and Facebook providers, so app code and the real token exchange stay unchanged, with no app registration or real accounts. |
 | [@mailkite/better-auth-inbox](https://github.com/mailkite/mailkite-better-auth-inbox)    [![MailKite](https://github.com/mailkite.png) MailKite](https://github.com/mailkite) | Give your app a real mailbox. Receive inbound email as signature-verified webhooks, then list, read, thread and reply through session-scoped endpoints — scoped per user or per organization. |
 | [@seereal/better-auth](https://github.com/SeeReal-email/integrations/tree/main/better-auth)    [![SeeReal](https://github.com/SeeReal-email.png) SeeReal](https://github.com/SeeReal-email) | Blocks disposable, undeliverable and mistyped emails at sign-up, magic link, email OTP and change email using the SeeReal API. Fails open if the API is slow or down. |
+| [vpndetection-better-auth](https://github.com/vpndetection-io/sdk-nodejs-better-auth)    [![VPNDetection](https://github.com/vpndetection-io.png) VPNDetection](https://github.com/vpndetection-io) | Checks the address behind each sign-up with the VPNDetection API and refuses the kinds of address you choose (VPN, Tor, relay, proxy or hosting) with a 403 before the user is created. Fails open if the API is slow or down. |
