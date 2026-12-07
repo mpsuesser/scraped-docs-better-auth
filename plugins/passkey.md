@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/passkey
 title: "Passkey"
 description: ""
-access_date: 2026-11-11T13:07:02.599Z
-current_date: 2026-11-11T13:07:02.599Z
+access_date: 2026-12-07T09:29:55.404Z
+current_date: 2026-12-07T09:29:55.404Z
 ---
 
 Passkey
@@ -516,6 +516,16 @@ betterAuth({
 An origin that `trustedOrigins` returns is trusted beyond passkeys, for example for CSRF checks and redirect URLs. Return only origins that your app serves, never an origin copied from the request without a lookup. Compare the full origin, including scheme and port, not only the hostname.
 
 Better Auth calls this function on every request, so cache the lookup. If you call the passkey verify endpoints through `auth.api`, pass the browser request's headers, including `Host` and `Origin`. Otherwise `request` is undefined, and the tenant origin is not trusted.
+
+**registration.supportedAlgorithmIDs** sets the COSE algorithm identifiers for new passkeys, most preferred first. Better Auth offers the algorithms in that order and rejects new credentials that use any other algorithm. Existing passkeys can still sign in with any algorithm the server can verify.
+
+```
+passkey({
+  registration: { supportedAlgorithmIDs: [-8, -7, -257] },
+});
+```
+
+By default, registration offers EdDSA (`-8`), ES256 (`-7`), and RS256 (`-257`) and uses the SimpleWebAuthn registration allowlist. To register an ES384 credential, include `-35` in `registration.supportedAlgorithmIDs`. Post-quantum ML-DSA (`-48`, `-49`, `-50`) is unavailable on this release line. The plugin throws at startup for an empty list, a repeated entry, or an unsupported algorithm.
 
 **authenticatorSelection**: Allows customization of WebAuthn authenticator selection criteria. Leave unspecified for default settings.
 
