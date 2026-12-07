@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/oauth-provider/openid-connect
 title: "Openid Connect"
 description: ""
-access_date: 2026-12-03T11:52:19.936Z
-current_date: 2026-12-03T11:52:19.936Z
+access_date: 2026-12-07T16:37:43.898Z
+current_date: 2026-12-07T16:37:43.898Z
 ---
 
 # OpenID Connect and logout (/docs/plugins/oauth-provider/openid-connect)
@@ -52,7 +52,7 @@ oauthProvider({
 
 Every value in `scopes_supported` must also be in `scopes`, or the plugin fails at startup. `claims_supported` replaces the default list (`sub`, `iss`, `aud`, `exp`, `iat`, `sid`, `scope`, `azp`, plus the `profile` and `email` claims when those scopes are configured), so repeat the defaults you still want. List every claim your custom claim functions add, so clients know to expect it. Clients can request through `claims.userinfo` only the names in this list.
 
-`token_endpoint_auth_methods_supported` replaces the derived list in both discovery documents, so list every method you want clients to see. Unset, `none` appears only when `allowUnauthenticatedClientRegistration` is `true` or an extension contributes client discovery. A provider that keeps registration protected but accepts public clients you create yourself would otherwise omit `none`, and clients that follow [RFC 8414](https://datatracker.ietf.org/doc/html/rfc8414#section-2) would conclude that public clients are unsupported. Include `none` to say otherwise. Every listed method must be one the server supports, including methods that a companion plugin adds through `extendOAuthProvider`. The list cannot be empty or repeat a method, or the plugin fails at startup. An unsupported method throws when discovery metadata is built. The option changes only what discovery advertises: it does not change which clients the token endpoint accepts, it does not open `/oauth2/register`, and it leaves the introspection and revocation lists unchanged.
+`token_endpoint_auth_methods_supported` replaces the derived list in both discovery documents, so list every method you want clients to see. Unset, `none` appears only when `allowUnauthenticatedClientRegistration` is `true` or an extension contributes client discovery. A provider that keeps registration protected but accepts public clients you create yourself would otherwise omit `none`, and clients that follow [RFC 8414](https://datatracker.ietf.org/doc/html/rfc8414#section-2) would conclude that public clients are unsupported. Include `none` to say otherwise. Every listed method must be one the server supports, including methods that a companion plugin adds through `extendOAuthProvider`. The list cannot be empty or repeat a method, or the plugin fails at startup. An unsupported method throws when discovery metadata is built. The option changes only what discovery advertises: it does not change which clients the token endpoint accepts, it does not open `/oauth2/register`, and it leaves the introspection list unchanged. The revocation list includes `none` exactly when this list does.
 
 ## ## ID token claims
 To add claims to the [ID token](https://openid.net/specs/openid-connect-core-1_0.html#IDToken), set `customIdTokenClaims`. It receives the `user`, the granted `scopes`, and the client's `metadata`. It returns an object of claims to add:
