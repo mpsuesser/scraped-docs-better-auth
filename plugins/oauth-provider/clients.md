@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/oauth-provider/clients
 title: "Clients"
 description: ""
-access_date: 2026-12-03T11:52:19.936Z
-current_date: 2026-12-03T11:52:19.936Z
+access_date: 2026-12-08T21:17:32.431Z
+current_date: 2026-12-08T21:17:32.431Z
 ---
 
 # Clients and registration (/docs/plugins/oauth-provider/clients)
@@ -293,7 +293,7 @@ await auth.api.adminCreateOAuthClient({
 
 Prefer inline `jwks` for clients whose host you do not control.
 
-* `jwks` must be a JWK Set object with a non-empty `keys` array of public signing keys. EC keys use P-256, P-384, or P-521, and OKP keys use Ed25519.
+* `jwks` must be a JWK Set object with a non-empty `keys` array of public signing keys. EC keys use P-256, P-384, or P-521, OKP keys use Ed25519, and AKP keys must include `alg`.
 * `jwks_uri` must be an HTTPS URL on a public host. Its origin must be in [`trustedOrigins`](/docs/reference/options#trustedorigins), unless it matches the origin of a URL `client_id` registered through a client discovery, or the discovery explicitly allows the key origin as described below. `trustedOrigins` applies to the whole app. That origin is then also trusted for redirects and requests.
 * A CIMD client whose keys are on another origin can be allowed with the CIMD plugin's [`isCrossOriginJwksUriAllowed`](/docs/plugins/cimd#key-set-origin) instead. Better Auth calls it only for a `jwks_uri` that the rule above rejects, and only a resolved `true` allows it. Keep it narrow: match the client origin and the key origin together. A CIMD document is written by the client, and Better Auth fetches its `jwks_uri` without the metadata document's fetch limits. Custom client discoveries can implement the same hook. Clients registered without a discovery, including those created through Dynamic Client Registration, still need `trustedOrigins`.
 
@@ -301,7 +301,7 @@ Better Auth caches a `jwks_uri` key set for 5 minutes in each server process. Wh
 
 When an assertion names a key the cached set lacks, such as a `kid` the client published after the set was cached, Better Auth fetches the `jwks_uri` again before it rejects the assertion ([OIDC Core §10.1.1](https://openid.net/specs/openid-connect-core-1_0.html#RotateSigKeys)). Concurrent assertions for the same `jwks_uri` share one fetch, but that refetch never uses a fetch that started before the assertion arrived, so a key published before the client signed is always seen. If that refetch fails, the assertion is rejected, even while older keys are served stale.
 
-The client sends `client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer` and the signed `client_assertion` instead of a secret. The assertion is signed with `RS256`, `RS384`, `RS512`, `PS256`, `PS384`, `PS512`, `ES256`, `ES384`, `ES512`, or `EdDSA`, and must contain:
+The client sends `client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer` and the signed `client_assertion` instead of a secret. The assertion is signed with one of the [signing algorithms](#signing-algorithms) and must contain:
 
 | Claim | Requirement                                                                                                        |
 | ----- | ------------------------------------------------------------------------------------------------------------------ |
@@ -314,6 +314,17 @@ The client sends `client_assertion_type=urn:ietf:params:oauth:client-assertion-t
 | `iat` | Optional. When present, not older than `assertionMaxLifetime`. Allows `assertionClockTolerance` of skew.           |
 
 A client whose clock runs ahead of the provider's can send an `nbf` that is still in the future when the provider checks it, and one whose clock runs behind can send an `exp` that has already passed. Both fail with `401 invalid_client` and "client assertion signature verification failed". To accept a small skew, set `assertionClockTolerance` to the number of seconds to allow. It defaults to `0` and is capped at `60`. The provider keeps each `jti` until the assertion's `exp` plus the tolerance, so a replayed assertion is still rejected.
+
+## ### Signing algorithms
+By default, the provider accepts assertions signed with `RS256`, `RS384`, `RS512`, `PS256`, `PS384`, `PS512`, `ES256`, `ES384`, `ES512`, or `EdDSA`, and lists them in its discovery metadata. To change the list, set `assertionSigningAlgorithms`:
+
+```ts title="auth.ts"
+oauthProvider({
+  assertionSigningAlgorithms: ["EdDSA", "ES256", "ML-DSA-65"],
+})
+```
+
+Clients whose keys only use algorithms you leave out can no longer authenticate.
 
 ## ### Rotating client keys
 To let a client with inline `jwks` replace them without a user session, set `allowClientKeyRotation: true`. The client then calls `POST /oauth2/client/rotate-keys`. The request body holds `client_assertion`, `client_assertion_type`, and the complete new `jwks`. The assertion must be signed by a current key, and its `aud` must be the rotation endpoint URL.

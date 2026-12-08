@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/oauth-provider/reference
 title: "Reference"
 description: ""
-access_date: 2026-11-23T12:18:28.962Z
-current_date: 2026-11-23T12:18:28.962Z
+access_date: 2026-12-08T21:17:32.431Z
+current_date: 2026-12-08T21:17:32.431Z
 ---
 
 OAuth provider options, endpoints, errors, rate limits, extensions, and database schema.
@@ -145,6 +145,10 @@ Maximum lifetime in seconds of a `private_key_jwt` assertion. Defaults to `300`.
 `assertionClockTolerance` `number`
 
 Seconds of clock skew accepted on the `nbf`, `exp`, and `iat` of a `private_key_jwt` assertion. Defaults to `0`, which accepts no skew. Values above `60` are treated as `60`, and negative or non-finite values are treated as `0`. See [Private key JWT](https://better-auth.com/docs/plugins/oauth-provider/clients#private-key-jwt).
+
+`assertionSigningAlgorithms` `string[]`
+
+JWS algorithms accepted on `private_key_jwt` assertions and listed in discovery. Defaults to `RS256`, `RS384`, `RS512`, `PS256`, `PS384`, `PS512`, `ES256`, `ES384`, `ES512`, and `EdDSA`. Startup fails for an empty list. See [Signing algorithms](https://better-auth.com/docs/plugins/oauth-provider/clients#signing-algorithms).
 
 `allowClientKeyRotation` `boolean`
 
