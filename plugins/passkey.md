@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/passkey
 title: "Passkey"
 description: ""
-access_date: 2026-12-08T20:37:57.005Z
-current_date: 2026-12-08T20:37:57.005Z
+access_date: 2026-12-08T20:44:58.664Z
+current_date: 2026-12-08T20:44:58.664Z
 ---
 
 Passkey
@@ -132,6 +132,30 @@ await authClient.passkey.addPasskey({
 When `createSession` is `true`, successful verification sets the session cookie and returns the `session` and `user` with the registered passkey. If you want to avoid creating a user before the WebAuthn ceremony succeeds, create or load the user in `registration.afterVerification` and return its `userId`.
 
 With `registration.requireSession: false`, a registration started with a session must be verified with that same active session. A registration started without a session uses `resolveUser`.
+
+### Stable user handle
+
+By default, every registration uses a new random WebAuthn user handle. Password managers identify an account by its RP ID and user handle. So when a user removes a passkey and adds a new one, the password manager saves the new passkey as a separate entry.
+
+Return a stable handle per user with `registration.getUserHandle`. A password manager can then replace the user's old passkey with the new one. The most private handle is a random value that you generate once per user and store, for example in an additional user field:
+
+```
+passkey({
+  registration: {
+    // Your own function: returns the random handle stored for this user,
+    // and generates and stores one the first time.
+    getUserHandle: ({ user }) => getStoredPasskeyHandle(user.id),
+  },
+})
+```
+
+The handle must be a string of 1 to 64 bytes in UTF-8. It must not contain personal information, such as an email or username, because authenticators store it and may reveal it. If `getUserHandle` returns any other value, the options request fails with a 500 `INVALID_USER_HANDLE` error, and the server logs it.
+
+You can return `user.id` instead. However, the handle is visible in the registration options. With `registration.requireSession: false`, that includes a caller who starts a passkey-first registration without a session. A handle based on `user.id` therefore reveals your internal user ID to that caller.
+
+In passkey-first flows, `getUserHandle` receives the user returned by `resolveUser`. If that ID is temporary, for example because you create the account in `afterVerification`, derive the handle from an identifier that stays the same across registrations instead.
+
+The handle applies to new passkeys only. Passkeys registered before you set it keep their random handle.
 
 ## Usage
 
@@ -505,7 +529,63 @@ Authenticator's Attestation GUID indicating the type of the authenticator
 
 ## Options
 
-**rpID**: A unique identifier for your website based on your auth server origin. `'localhost'` is okay for local dev. RP ID can be formed by discarding zero or more labels from the left of its effective domain until it hits an effective TLD. So `www.example.com` can use the RP IDs `www.example.com` or `example.com`. But not `com`, because that's an eTLD.
+**rpID**: A unique identifier for your website based on your auth server origin. `'localhost'` is okay for local dev. RP ID can be formed by discarding zero or more labels from the left of its effective domain until it hits an effective TLD. So `www.example.com` can use the RP IDs `www.example.com` or `example.com`. But not `com`, because that's an eTLD. Defaults to the hostname of `baseURL`, or `localhost` if `baseURL` is unset. To choose it per request, pass a function, as shown under `allowedRPIDs`.
+
+**expectedRPID**: The RP ID, or list of RP IDs, that a passkey response may be bound to. Defaults to `rpID`. Set it when the RP ID hash in the authenticator data differs from the RP ID sent in the passkey options.
+
+For example, a Chrome extension page must send its bare extension ID as the RP ID, but Chrome binds the passkey to the extension origin, `chrome-extension://<id>`:
+
+```
+const EXTENSION_ID = "abcdefghijklmnopabcdefghijklmnop";
+
+betterAuth({
+  trustedOrigins: [\`chrome-extension://${EXTENSION_ID}\`],
+  plugins: [
+    passkey({
+      rpID: EXTENSION_ID,
+      expectedRPID: \`chrome-extension://${EXTENSION_ID}\`,
+    }),
+  ],
+});
+```
+
+`expectedRPID` changes only the RP ID check. List the extension origin exactly in `trustedOrigins` as well. Otherwise, Better Auth's origin check rejects the extension's verify request with a 403 `INVALID_ORIGIN` error before the passkey plugin runs. The passkey `origin` option cannot replace that entry. It only narrows which origins the passkey check accepts.
+
+A list accepts a response bound to any of its RP IDs for every challenge, so list only RP IDs that your app controls. The plugin throws at startup for an empty list, or for a string or entry that is empty or only whitespace.
+
+**allowedRPIDs**: Every RP ID that an `rpID` function may return. To serve a website and a Chrome extension from one server, pass a function as `rpID`. It receives the request and chooses the RP ID for each options request. `allowedRPIDs` is required with an `rpID` function. The plugin throws at startup if you set `allowedRPIDs` without one.
+
+```
+const EXTENSION_ID = "abcdefghijklmnopabcdefghijklmnop";
+const EXTENSION_ORIGIN = \`chrome-extension://${EXTENSION_ID}\`;
+
+betterAuth({
+  trustedOrigins: [EXTENSION_ORIGIN],
+  plugins: [
+    passkey({
+      rpID: ({ ctx }) =>
+        ctx.headers?.get("x-passkey-client") === "extension"
+          ? EXTENSION_ID
+          : "example.com",
+      expectedRPID: ["example.com", EXTENSION_ORIGIN],
+      allowedRPIDs: ["example.com", EXTENSION_ID],
+    }),
+  ],
+});
+```
+
+Here the extension's options name the bare extension ID, and the website's options name `example.com`. `expectedRPID` lists the RP IDs that their passkeys are bound to, because Chrome binds the extension's passkeys to the extension origin.
+
+The plugin stores the RP ID chosen for the options with the challenge. The verify request cannot switch to another one. Without `expectedRPID`, verification checks that stored RP ID. With `expectedRPID`, verification accepts any RP ID that it lists.
+
+The plugin rejects the request with `RP_ID_NOT_ALLOWED` in these cases:
+
+- An options request, when `rpID` returns a value that `allowedRPIDs` does not list.
+- A verify request, when the challenge has no stored RP ID or `allowedRPIDs` no longer lists it. This can happen to a challenge issued before a configuration change.
+
+The client sets the header. Any client can therefore choose any RP ID in `allowedRPIDs`. List only RP IDs that your app controls. The browser still accepts an RP ID only on a page that the RP ID belongs to, and verification still checks the origin.
+
+Chrome extension pages do not send an `Origin` header on `GET` requests, so the options endpoints need another signal, such as a header set in the extension's `createAuthClient({ fetchOptions: { headers } })`. Per-call `fetchOptions` passed to `signIn.passkey` or `passkey.addPasskey` reach only the verify request, not the options request.
 
 **rpName**: Human-readable title for your website.
 
@@ -517,7 +597,7 @@ passkey({
 });
 ```
 
-When `rpID` is set and a wildcard in `baseURL.allowedHosts` covers it, the default changes. Every host under that wildcard can create passkey responses for the shared `rpID`, and the client picks the host it sends. So the plugin ignores the request host. It accepts the origin the passkey reports only when that exact origin is trusted:
+When a wildcard in `baseURL.allowedHosts` covers a set `rpID` or any RP ID in `expectedRPID` or `allowedRPIDs`, the default changes. Every host under that wildcard can create passkey responses for the shared RP ID, and the client picks the host it sends. So the plugin ignores the request host. It accepts the origin the passkey reports only when that exact origin is trusted:
 
 - an exact entry in `baseURL.allowedHosts`, such as `example.com`
 - the `baseURL.fallback` origin
@@ -565,11 +645,24 @@ By default, registration offers EdDSA (`-8`), ES256 (`-7`), and RS256 (`-257`) a
 		- `preferred`: Encourages credential storage but not mandatory
 		- `discouraged`: No credential storage required (fastest experience)
 		- Default: `preferred`
-- `userVerification`: Controls biometric/PIN verification during registration and authentication. With `required`, responses without user verification are rejected.
+- `userVerification`: Controls biometric/PIN verification during registration and sign-in. With `required`, responses without user verification are rejected. To set it for only one ceremony, use `registration.userVerification` or `authentication.userVerification`.
 	- `required`: User MUST verify identity (highest security)
 		- `preferred`: Verification encouraged but not mandatory
 		- `discouraged`: No verification required (fastest experience)
 		- Default: `preferred`
+
+**registration.userVerification** and **authentication.userVerification** set user verification for one ceremony. Each accepts `required`, `preferred`, or `discouraged`. Each defaults to `authenticatorSelection.userVerification`, or to `preferred` when that is unset. The value decides what the passkey options request and whether verification rejects a response without user verification.
+
+For example, to require a biometric or PIN when someone adds a passkey, but still accept a sign-in where the authenticator did not verify the user:
+
+```
+passkey({
+  registration: { userVerification: "required" },
+  authentication: { userVerification: "preferred" },
+});
+```
+
+A sign-in without user verification proves that someone has the authenticator, not that they unlocked it with a biometric or PIN. If you accept such sign-ins, ask for another factor before sensitive actions.
 
 **advanced**: Advanced options
 
