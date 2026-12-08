@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/passkey
 title: "Passkey"
 description: ""
-access_date: 2026-12-08T20:31:22.027Z
-current_date: 2026-12-08T20:31:22.027Z
+access_date: 2026-12-08T20:37:57.005Z
+current_date: 2026-12-08T20:37:57.005Z
 ---
 
 Passkey
@@ -143,7 +143,7 @@ POST/passkey/add-passkey
 
 ```
 const { data, error } = await authClient.passkey.addPasskey({
-    name: "example-passkey-name", // An optional name to label the authenticator account being registered. If not provided, it will default to the user's email address or user ID
+    name: "example-passkey-name", // An optional label for the passkey, shown when users manage their passkeys. It does not change the account name an authenticator or password manager shows, which is the user's email (or user ID), or the \`name\` from \`registration.resolveUser\` for passkey-first registration. If not provided, the passkey is stored without a name unless \`registration.afterVerification\` returns one
     authenticatorAttachment: "cross-platform", // You can also specify the type of authenticator you want to register. Default behavior allows both platform and cross-platform passkeys
     extensions, // Optional WebAuthn extensions (e.g., PRF, credProps, largeBlob)
     returnWebAuthnResponse, // Return WebAuthn response and extension results
@@ -156,7 +156,7 @@ Parameters
 
 `name` string
 
-An optional name to label the authenticator account being registered. If not provided, it will default to the user's email address or user ID
+An optional label for the passkey, shown when users manage their passkeys. It does not change the account name an authenticator or password manager shows, which is the user's email (or user ID), or the `name` from `registration.resolveUser` for passkey-first registration. If not provided, the passkey is stored without a name unless `registration.afterVerification` returns one
 
 `authenticatorAttachment` "platform" | "cross-platform"
 
@@ -192,9 +192,10 @@ POST/sign-in/passkey
 
 ```
 const { data, error } = await authClient.signIn.passkey({
-    autoFill: true, // Browser autofill, a.k.a. Conditional UI. Read more: https://simplewebauthn.dev/docs/packages/browser#browser-autofill-aka-conditional-ui
+    autoFill, // Browser autofill, a.k.a. Conditional UI. Read more: https://simplewebauthn.dev/docs/packages/browser#browser-autofill-aka-conditional-ui
     extensions, // Optional WebAuthn extensions (e.g., PRF, credProps, largeBlob)
     returnWebAuthnResponse, // Return WebAuthn response and extension results
+    allowCredentials, // Narrow the browser's credential picker to these base64url credential IDs, without padding. Cannot be combined with \`autoFill: true\`. Not enforced by the server.
 });
 ```
 
@@ -211,6 +212,10 @@ Optional WebAuthn extensions (e.g., PRF, credProps, largeBlob)
 `returnWebAuthnResponse` boolean
 
 Return WebAuthn response and extension results
+
+`allowCredentials` PublicKeyCredentialRequestOptionsJSON\["allowCredentials"\]
+
+Narrow the browser's credential picker to these base64url credential IDs, without padding. Cannot be combined with `autoFill: true`. Not enforced by the server.
 
 #### Example Usage
 
@@ -234,6 +239,22 @@ await authClient.signIn.passkey({
     }
 });
 ```
+
+#### Scoping the credential picker
+
+To narrow the browser's picker to credentials you already know, pass their base64url IDs, without padding, in `allowCredentials`. You can capture an ID from `webauthn.response.id` on an earlier sign-in with `returnWebAuthnResponse: true`.
+
+```
+await authClient.signIn.passkey({
+    allowCredentials: [
+        { id: storedCredentialId, type: "public-key" },
+    ],
+});
+```
+
+The list only narrows the picker. When the server already returned its own `allowCredentials` (for example, for a signed-in user), only the credentials in both lists are offered, and the call returns a `NO_MATCHING_CREDENTIAL` error if none overlap. When the server returned none, your list is used as is. If none of the listed credentials is on the user's device, the browser raises `NotAllowedError` instead, which is not `NO_MATCHING_CREDENTIAL`. Omit the option, or pass `[]`, to apply no extra filter.
+
+`allowCredentials` is ignored, and a type error, when `autoFill` is `true`.
 
 ### Extensions
 
