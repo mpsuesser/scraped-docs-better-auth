@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/jwt
 title: "Jwt"
 description: ""
-access_date: 2026-12-07T13:57:31.119Z
-current_date: 2026-12-07T13:57:31.119Z
+access_date: 2026-12-08T17:57:29.247Z
+current_date: 2026-12-08T17:57:29.247Z
 ---
 
 Authenticate users with JWT tokens in services that can't use the session
@@ -494,14 +494,14 @@ jwt({
 #### RS256
 
 - **Optional Property**: `modulusLength`
-	- Expects a number
-		- Default: `2048`
+	- Expects a number of at least `2048`
+		- Default: `3072`
 
 #### PS256
 
 - **Optional Property**: `modulusLength`
-	- Expects a number
-		- Default: `2048`
+	- Expects a number of at least `2048`
+		- Default: `3072`
 
 #### ML-DSA-44, ML-DSA-65, ML-DSA-87
 
