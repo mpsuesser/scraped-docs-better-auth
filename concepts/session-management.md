@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/concepts/session-management
 title: "Session Management"
 description: ""
-access_date: 2026-11-23T12:47:52.480Z
-current_date: 2026-11-23T12:47:52.480Z
+access_date: 2026-12-08T22:10:10.995Z
+current_date: 2026-12-08T22:10:10.995Z
 ---
 
 # Session Management (/docs/concepts/session-management)
@@ -338,7 +338,7 @@ By default, Better Auth already stores sessions in the database, however if you 
 Better Auth will store sessions in the secondary storage instead of the database.
 
 Set `storeSessionInDatabase: true` to store sessions in both the database and secondary storage.
-Session token lookups check secondary storage first, then fall back to the database for missing entries unless `preserveSessionInDatabase` is enabled.
+Session token lookups check secondary storage first, then fall back to the database for missing or expired entries unless `preserveSessionInDatabase` is enabled.
 
 ```ts title="auth.ts"
 import { betterAuth } from "better-auth";
