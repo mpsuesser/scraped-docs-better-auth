@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/guides/create-a-db-adapter
 title: "Create A Db Adapter"
 description: ""
-access_date: 2026-10-09T07:31:59.706Z
-current_date: 2026-10-09T07:31:59.706Z
+access_date: 2026-12-08T22:30:12.614Z
+current_date: 2026-12-08T22:30:12.614Z
 ---
 
 Learn how to create a custom database adapter for Better-Auth
@@ -198,7 +198,7 @@ parameters:
 - `where`: The `where` clause to update the records by.
 - `update`: The data to update the records with.
 
-**Returns** `Promise<number>`: the number of records that were updated.
+**Returns** `Promise<number>`: the number of records the `where` clause matched, including records that already held the new values.
 
 ```
 updateMany: async ({ model, where, update }) => {
@@ -270,8 +270,12 @@ parameters:
 
 - `model`: The model/table name to update.
 - `where`: The `where` clause that must still match for the increment to apply.
-- `increment`: Numeric deltas to apply, such as `{ count: 1 }` or `{ remaining: -1 }`.
+- `increment`: Numeric deltas to apply, such as `{ count: 1 }` or `{ remaining: -1 }`. Every delta is a finite number.
 - `set`: Optional fields to set in the same atomic operation. `undefined` leaves a field unchanged, while `null` clears it.
+
+Better Auth rejects a call that passes a delta that is not a finite number, or that both increments and sets the same field, before it reaches your adapter.
+
+A counter that is `NULL` or missing starts from `0`, so incrementing it stores the delta. Evaluate `where` as given: a guard such as `count > 0` still does not match a `NULL` counter.
 
 **Returns** `Promise<T | null>`: the updated record, or `null` if no row matched. Implementations must update at most one matching row.
 
@@ -281,7 +285,7 @@ incrementOne: async ({ model, where, increment, set }) => {
     .update(model)
     .set({
       ...set,
-      count: sql\`${model.count} + ${increment.count ?? 0}\`,
+      count: sql\`COALESCE(${model.count}, 0) + ${increment.count ?? 0}\`,
     })
     .where(where)
     .returning();
