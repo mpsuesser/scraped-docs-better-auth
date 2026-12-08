@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/passkey
 title: "Passkey"
 description: ""
-access_date: 2026-12-07T09:29:55.404Z
-current_date: 2026-12-07T09:29:55.404Z
+access_date: 2026-12-08T20:31:22.027Z
+current_date: 2026-12-08T20:31:22.027Z
 ---
 
 Passkey
@@ -177,6 +177,12 @@ Optional context for passkey-first registration flows. Forwarded to `registratio
 `createSession` boolean
 
 Create a session after successfully registering the passkey. The response includes the session and user when enabled.
+
+### Handle passkey errors
+
+`signIn.passkey` returns `AUTH_CANCELLED` when the passkey prompt is dismissed, times out, or the ceremony is aborted (for example, superseded by another passkey request). It also returns `AUTH_CANCELLED` when an error is thrown that does not come from WebAuthn, such as a browser without WebAuthn support, autofill without an `<input autocomplete="webauthn">` on the page, or a network failure while sending the response to the server, so the code does not always mean the user cancelled. A verification request that the server rejects returns the server's error code instead. Compare `error.code` against the keys of `authClient.$ERROR_CODES`.
+
+Other WebAuthn failures, such as `ERROR_INVALID_RP_ID`, are returned with the SimpleWebAuthn code and message unchanged.
 
 ### Sign in with a passkey
 
