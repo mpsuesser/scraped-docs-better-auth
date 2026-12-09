@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/jwt
 title: "Jwt"
 description: ""
-access_date: 2026-12-08T17:57:29.247Z
-current_date: 2026-12-08T17:57:29.247Z
+access_date: 2026-12-09T09:56:42.344Z
+current_date: 2026-12-09T09:56:42.344Z
 ---
 
 Authenticate users with JWT tokens in services that can't use the session
@@ -110,6 +110,8 @@ await fetch("/api/auth/token", {
 3. **From `set-auth-jwt` header**
 
 When you call `getSession` method, a JWT is returned in the `set-auth-jwt` header, which you can use to send to your services directly.
+
+When `getSession` answers from the cookie cache and sessions are stored in a database or secondary storage, the plugin first checks that the session still exists there. If the session was revoked, the response omits the header.
 
 ```
 import { authClient } from "@/lib/auth-client"

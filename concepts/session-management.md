@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/concepts/session-management
 title: "Session Management"
 description: ""
-access_date: 2026-12-08T22:10:10.995Z
-current_date: 2026-12-08T22:10:10.995Z
+access_date: 2026-12-09T09:56:42.344Z
+current_date: 2026-12-09T09:56:42.344Z
 ---
 
 # Session Management (/docs/concepts/session-management)
@@ -239,7 +239,15 @@ export const auth = betterAuth({
 > * Set a shorter `maxAge` (e.g. 60 seconds), or
 > * Use `disableCookieCache: true` for sensitive operations
 
-When sessions are stored in a database or secondary storage, passkey registration, device authorization, two-factor verification, social account linking, and phone number changes always check the session there, so a revoked session can't use them even while its cookie cache is valid.
+When sessions are stored in a database or secondary storage, some routes always check the session there, so a revoked session can't use them even while its cookie cache is valid:
+
+* Updating the user, listing sessions, and unlinking an account
+* Issuing a JWT from `/token`, and attaching the `set-auth-jwt` header to `getSession`
+* Inviting an organization member
+* Creating, updating, and deleting API keys
+* Passkey registration, device authorization, two-factor verification, social account linking, and phone number changes
+
+A cached `getSession` response for a revoked session still returns the cached session, but without the `set-auth-jwt` header.
 
 ## #### Cookie Cache Strategies
 Better Auth supports three different encoding strategies for cookie cache:

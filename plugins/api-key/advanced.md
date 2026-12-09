@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/api-key/advanced
 title: "Advanced"
 description: ""
-access_date: 2026-11-28T15:14:26.932Z
-current_date: 2026-11-28T15:14:26.932Z
+access_date: 2026-12-09T09:56:42.344Z
+current_date: 2026-12-09T09:56:42.344Z
 ---
 
 # Advanced Features (/docs/plugins/api-key/advanced)
@@ -18,6 +18,8 @@ Any time an endpoint in Better Auth is called that has a valid API key in the he
 > This is generally not recommended, as it can lead to security issues if not used carefully. A leaked api key can be used to impersonate a user.
 
 > **User-Owned Keys Only**: Session mocking only works with user-owned API keys (where `references: "user"`). Organization-owned keys cannot mock user sessions.
+
+> **Routes that reject API-key sessions**: An API-key session can't list sessions, unlink accounts, invite organization members, or create, update, or delete API keys. It can update the user, but the response never sets a session cookie.
 
 > **Rate Limiting Note**: When `enableSessionForAPIKeys` is enabled, the API key is validated once per request, and rate limiting is applied accordingly.
 > If you manually verify an API key and then fetch a session separately, both operations will increment the rate limit counter. Using `enableSessionForAPIKeys` avoids this double increment.
