@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/mcp
 title: "Mcp"
 description: ""
-access_date: 2026-11-20T03:50:36.207Z
-current_date: 2026-11-20T03:50:36.207Z
+access_date: 2026-12-09T08:52:44.339Z
+current_date: 2026-12-09T08:52:44.339Z
 ---
 
 Turn your Better Auth server into an OAuth provider for MCP clients
@@ -297,6 +297,8 @@ const handler = createMcpProtectedRequestHandler(
     }
 )
 ```
+
+`createMcpProtectedRequestHandler` checks the JWT signature, `iss`, `aud`, and `exp`, and enforces `typ` only when you set it in `jwtVerifyOptions`. Pass `jwtVerifyOptions: { typ: "at+jwt" }` (alongside `requiredClaims: ["azp"]` when verifying tokens from Better Auth's OAuth provider) to validate JWT access tokens per [RFC 9068 §4](https://datatracker.ietf.org/doc/html/rfc9068#section-4) and reject other JWTs signed with the same key.
 
 `createMcpProtectedRequestHandler` returns the same RFC 9728 `WWW-Authenticate` response for unauthenticated requests. Set `requiredScopes` in its options to require scopes; a token missing any of them receives the same `403` `insufficient_scope` challenge as `requireMcpAuth`. Set `challengeScopes` in the same options object to advertise a scope hint on unauthenticated challenges.
 
