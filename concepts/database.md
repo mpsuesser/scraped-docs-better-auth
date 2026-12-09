@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/concepts/database
 title: "Database"
 description: ""
-access_date: 2026-12-08T22:10:10.995Z
-current_date: 2026-12-08T22:10:10.995Z
+access_date: 2026-12-09T17:51:44.721Z
+current_date: 2026-12-09T17:51:44.721Z
 ---
 
 Learn about database adapters, migrations, secondary storage with Redis, core schema (user, session, account, verification), custom tables, extending schemas, ID generation, database hooks, and plugin schemas.
@@ -67,7 +67,12 @@ await runMigrations();
 
 ## Schema Validation
 
-When the auth instance is first used, Better Auth checks that your database has the tables and columns it needs. If they don't match, requests fail with an error that explains how to fix it. To check ahead of time, run [`npx auth@latest check schema`](https://better-auth.com/docs/concepts/cli#schema).
+When the auth instance is first used, Better Auth checks that your database has the tables and columns it needs. If they don't match, every request fails until the schema is fixed:
+
+- Requests to the auth handler return `500 Internal Server Error` with an empty body. The server log lists each problem and how to fix it, such as the migration command for missing tables and columns. If you set `onAPIError.onError`, it receives the error instead of the log. With `onAPIError.throw`, the handler rejects with the error instead of returning a response.
+- `auth.api` calls throw a `SchemaMismatchError`.
+
+To check ahead of time, run [`npx auth@latest check schema`](https://better-auth.com/docs/concepts/cli#schema).
 
 Drizzle and Prisma are checked against your schema definitions, so the check cannot tell whether migrations were applied.
 

@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/passkey
 title: "Passkey"
 description: ""
-access_date: 2026-12-09T12:49:15.441Z
-current_date: 2026-12-09T12:49:15.441Z
+access_date: 2026-12-09T17:51:44.721Z
+current_date: 2026-12-09T17:51:44.721Z
 ---
 
 Passkey
@@ -276,7 +276,7 @@ await authClient.signIn.passkey({
 });
 ```
 
-The list only narrows the picker. When the server already returned its own `allowCredentials` (for example, for a signed-in user), only the credentials in both lists are offered, and the call returns a `NO_MATCHING_CREDENTIAL` error if none overlap. When the server returned none, your list is used as is. If none of the listed credentials is on the user's device, the browser raises `NotAllowedError` instead, which is not `NO_MATCHING_CREDENTIAL`. Omit the option, or pass `[]`, to apply no extra filter.
+The list only narrows the picker. When the server already returned its own `allowCredentials` (for example, for a signed-in user), only the credentials in both lists are offered, and the call returns a `NO_MATCHING_CREDENTIAL` error if none overlap. When the server returned none, your list is used as is. If none of the listed credentials is on the user's device, the browser reports the failure the same way as a dismissed or timed-out prompt, so the call returns `AUTH_CANCELLED`, not `NO_MATCHING_CREDENTIAL`. Omit the option, or pass `[]`, to apply no extra filter.
 
 `allowCredentials` is ignored, and a type error, when `autoFill` is `true`.
 
