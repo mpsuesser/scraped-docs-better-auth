@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/2fa
 title: "2fa"
 description: ""
-access_date: 2026-11-04T02:25:34.737Z
-current_date: 2026-11-04T02:25:34.737Z
+access_date: 2026-12-09T16:16:10.474Z
+current_date: 2026-12-09T16:16:10.474Z
 ---
 
 Enhance your app's security with two-factor authentication.
@@ -287,7 +287,7 @@ const secret = await symmetricEncrypt({
 });
 ```
 
-Remove any spaces from the secret before storing it. Imported secrets must use SHA-1 and the same `digits` and `period` as your TOTP options.
+Remove any spaces from the secret before storing it. Imported secrets must use the same `algorithm`, `digits`, and `period` as your TOTP options.
 
 ### OTP
 
