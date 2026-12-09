@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/2fa
 title: "2fa"
 description: ""
-access_date: 2026-12-09T16:16:10.474Z
-current_date: 2026-12-09T16:16:10.474Z
+access_date: 2026-12-09T16:29:16.280Z
+current_date: 2026-12-09T16:29:16.280Z
 ---
 
 Enhance your app's security with two-factor authentication.
@@ -253,6 +253,8 @@ export default function UserCard({ password }: { password: string }){
 #### Verifying TOTP
 
 After the user has entered their 2FA code, you can verify it using `twoFactor.verifyTotp` method. `Better Auth` follows standard practice by accepting TOTP codes from one period before and one after the current code, ensuring users can authenticate even with minor time delays on their end.
+
+Each code verifies only once, as [RFC 6238](https://www.rfc-editor.org/rfc/rfc6238#section-5.2) requires. Once a code is accepted, the same code fails with `INVALID_CODE` on any later sign-in, step-up check, or enrollment, even within its time window. This includes a request that accepts the code and then fails for another reason. The user can enter the next code from their authenticator app. If your app verifies a code and then needs the result again, keep the first result instead of verifying the code a second time.
 
 POST/two-factor/verify-totp
 
