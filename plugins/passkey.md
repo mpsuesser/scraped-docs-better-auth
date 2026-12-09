@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/passkey
 title: "Passkey"
 description: ""
-access_date: 2026-12-09T17:51:44.721Z
-current_date: 2026-12-09T17:51:44.721Z
+access_date: 2026-12-09T18:44:06.171Z
+current_date: 2026-12-09T18:44:06.171Z
 ---
 
 Passkey
@@ -287,15 +287,14 @@ To ask a signed-in user to confirm a sensitive action, such as closing their acc
 Turn confirmations on in the server plugin, and decide when a signed-in user may add their first passkey:
 
 ```
+import { getSignedCookie } from "better-auth/cookies";
+
 passkey({
   stepUp: {
     enabled: true,
     authorizeFirstPasskey: async ({ ctx, user }) => {
       // Set by your own route moments after the user re-entered their password
-      const approvedFor = await ctx.getSignedCookie(
-        "first-passkey-approval",
-        ctx.context.secret,
-      );
+      const approvedFor = await getSignedCookie(ctx, "first-passkey-approval");
       return approvedFor === user.id;
     },
   },

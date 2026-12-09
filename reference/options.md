@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/reference/options
 title: "Options"
 description: ""
-access_date: 2026-12-09T17:51:44.721Z
-current_date: 2026-12-09T17:51:44.721Z
+access_date: 2026-12-09T18:44:06.171Z
+current_date: 2026-12-09T18:44:06.171Z
 ---
 
 # Options (/docs/reference/options)
@@ -198,8 +198,8 @@ export const auth = betterAuth({
 })
 ```
 
-* The first entry is the **current** key used for all new encryption.
-* Remaining entries are **decryption-only** (previous rotations).
+* The first entry is the **current** key used to encrypt and sign new values.
+* Remaining entries (previous rotations) only decrypt existing data and verify values signed earlier.
 * Versions are integers. Gaps are allowed (e.g., `1, 3` after revoking version 2).
 
 You can also set this via the `BETTER_AUTH_SECRETS` environment variable:
@@ -208,7 +208,7 @@ You can also set this via the `BETTER_AUTH_SECRETS` environment variable:
 BETTER_AUTH_SECRETS=2:new-secret-base64,1:old-secret-base64
 ```
 
-When `secrets` is set, `secret` (singular) is only used as a fallback for decrypting legacy data that predates the envelope format within the same encryption purpose. Both can coexist during migration. Retaining it does not preserve pending OAuth or SAML state cookies or OAuth Proxy payloads when upgrading from shared keys to purpose-specific keys. See the [security reference](/docs/reference/security#secret-rotation) for the cutover requirements.
+When `secrets` is set, `secret` (singular) is only used as a fallback: it decrypts legacy data that predates the envelope format within the same encryption purpose, and it verifies values signed before you set `secrets`. Both can coexist during migration. Retaining it does not preserve pending OAuth or SAML state cookies or OAuth Proxy payloads when upgrading from shared keys to purpose-specific keys. See the [security reference](/docs/reference/security#secret-rotation) for the cutover requirements and the steps to rotate a secret.
 
 ## ## `database`
 Database configuration for Better Auth.

@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/oauth-provider/sign-in-flow
 title: "Sign In Flow"
 description: ""
-access_date: 2026-11-26T23:37:02.366Z
-current_date: 2026-11-26T23:37:02.366Z
+access_date: 2026-12-09T18:44:06.171Z
+current_date: 2026-12-09T18:44:06.171Z
 ---
 
 # Sign-in and consent screens (/docs/plugins/oauth-provider/sign-in-flow)
@@ -55,7 +55,7 @@ oauthProvider({
 })
 ```
 
-To trust the consent query, verify it on the server before you render the page. The query holds `client_id`, `scope`, and, when requested, `claims`. The helper below keeps only the signed parameters, so your page's own parameters do not break the signature. It reads the provider's secret from `auth.$context`, so run it only on the server.
+To trust the consent query, verify it on the server before you render the page. The query holds `client_id`, `scope`, and, when requested, `claims`. The helper below keeps only the signed parameters, so your page's own parameters do not break the signature. It reads the provider's secrets from `auth.$context`, so run it only on the server. Passing `secretConfig` also accepts queries signed before a [secret rotation](/docs/reference/options#secrets) while the earlier secret is still configured.
 
 ```ts title="consent-query.ts"
 import { verifyOAuthQueryParams } from "@better-auth/oauth-provider";
@@ -67,8 +67,8 @@ export async function getVerifiedConsentQuery(request: Request) {
   const query = new URLSearchParams(
     [...params].filter(([key]) => signed.has(key)),
   ).toString();
-  const { secret } = await auth.$context;
-  if (!(await verifyOAuthQueryParams(query, secret))) return null;
+  const { secretConfig } = await auth.$context;
+  if (!(await verifyOAuthQueryParams(query, secretConfig))) return null;
   return new URLSearchParams(query);
 }
 ```

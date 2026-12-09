@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/concepts/hooks
 title: "Hooks"
 description: ""
-access_date: 2026-12-05T21:41:04.978Z
-current_date: 2026-12-05T21:41:04.978Z
+access_date: 2026-12-09T18:44:06.171Z
+current_date: 2026-12-09T18:44:06.171Z
 ---
 
 # Hooks (/docs/concepts/hooks)
@@ -161,12 +161,13 @@ const hook = createAuthMiddleware(async (ctx) => {
 
 ## #### Cookies
 * Set cookies: `ctx.setCookie` or `ctx.setSignedCookie`.
-* Get cookies: `ctx.getCookie` or `ctx.getSignedCookie`.
+* Get cookies: `ctx.getCookie`, or `getSignedCookie` from `better-auth/cookies` for a signed cookie. It accepts a cookie signed with any configured secret, so the cookie keeps working after you [rotate a secret](/docs/reference/security#rotating-a-secret).
 
 Example:
 
 ```ts
 import { createAuthMiddleware } from "better-auth/api";
+import { getSignedCookie } from "better-auth/cookies";
 
 const hook = createAuthMiddleware(async (ctx) => {
     ctx.setCookie("my-cookie", "value");
@@ -175,7 +176,7 @@ const hook = createAuthMiddleware(async (ctx) => {
     });
 
     const cookie = ctx.getCookie("my-cookie");
-    const signedCookie = await ctx.getSignedCookie("my-signed-cookie", ctx.context.secret);
+    const signedCookie = await getSignedCookie(ctx, "my-signed-cookie");
 });
 ```
 
