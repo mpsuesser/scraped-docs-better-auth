@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/admin
 title: "Admin"
 description: ""
-access_date: 2026-11-03T21:16:19.098Z
-current_date: 2026-11-03T21:16:19.098Z
+access_date: 2026-12-09T10:10:53.298Z
+current_date: 2026-12-09T10:10:53.298Z
 ---
 
 Admin plugin for Better Auth
@@ -97,7 +97,7 @@ const { data: newUser, error } = await authClient.admin.createUser({
     password: "some-secure-password", // required, The password of the user.
     name: "James Smith", // required, The name of the user.
     role: "user", // A string or array of strings representing the roles to apply to the new user.
-    data: { customField: "customValue" }, // Extra fields for the user. Including custom additional fields.
+    data: { customField: "customValue" }, // Extra fields for the user. Including custom additional fields. See [field permissions](#field-permissions).
 });
 ```
 
@@ -121,7 +121,7 @@ A string or array of strings representing the roles to apply to the new user.
 
 `data` Record<string, any>
 
-Extra fields for the user. Including custom additional fields.
+Extra fields for the user. Including custom additional fields. See \[field permissions\](#field-permissions).
 
 ### List Users
 
@@ -342,6 +342,29 @@ The user id which you want to update.
 `data` Record<string, any>required
 
 The data to update.
+
+#### Field permissions
+
+When a signed-in user calls `createUser` or `updateUser`, each field in `data` needs the permission listed below. A server call to `auth.api.createUser` without headers skips these permission checks.
+
+| Field | Required permission |
+| --- | --- |
+| `role` | `user:set-role` |
+| `banned`, `banReason`, `banExpires` | `user:ban` |
+| `email`, `emailVerified` | `user:set-email`. When creating a user, only `emailVerified: true` needs it. |
+| `phoneNumber`, `phoneNumberVerified` | `user:set-phone` |
+
+Some fields are always rejected for signed-in callers:
+
+- `id` on update, and on create when the value is listed in `adminUserIds`.
+- `password` on update. Use `setUserPassword` instead.
+- Fields that another plugin declares with `input: false`, such as `twoFactorEnabled` from the two-factor plugin or `stripeCustomerId` from the Stripe plugin. The owning plugin manages them.
+
+`banned` must be a boolean, `banReason` a string or `null`, and `banExpires` a date, a date string, or `null`.
+
+These rules also apply to changes made by `databaseHooks.user.create.before` and `databaseHooks.user.update.before` during these calls. A hook that adds a field the caller cannot set rejects the request.
+
+Your own `user.additionalFields` stay writable with `user:create` or `user:update`.
 
 ### Ban User
 

@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/oauth-provider/reference
 title: "Reference"
 description: ""
-access_date: 2026-12-08T21:17:32.431Z
-current_date: 2026-12-08T21:17:32.431Z
+access_date: 2026-12-09T10:10:53.298Z
+current_date: 2026-12-09T10:10:53.298Z
 ---
 
 OAuth provider options, endpoints, errors, rate limits, extensions, and database schema.
@@ -148,7 +148,7 @@ Seconds of clock skew accepted on the `nbf`, `exp`, and `iat` of a `private_key_
 
 `assertionSigningAlgorithms` `string[]`
 
-JWS algorithms accepted on `private_key_jwt` assertions and listed in discovery. Defaults to `RS256`, `RS384`, `RS512`, `PS256`, `PS384`, `PS512`, `ES256`, `ES384`, `ES512`, and `EdDSA`. Startup fails for an empty list. See [Signing algorithms](https://better-auth.com/docs/plugins/oauth-provider/clients#signing-algorithms).
+JWS algorithms accepted on `private_key_jwt` assertions and listed in discovery. Defaults to `RS256`, `RS384`, `RS512`, `PS256`, `PS384`, `PS512`, `ES256`, `ES384`, `ES512`, and `EdDSA`. Startup fails for an empty list, a repeated value, or an unsupported algorithm. See [Signing algorithms](https://better-auth.com/docs/plugins/oauth-provider/clients#signing-algorithms).
 
 `allowClientKeyRotation` `boolean`
 

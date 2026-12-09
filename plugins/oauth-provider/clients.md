@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/oauth-provider/clients
 title: "Clients"
 description: ""
-access_date: 2026-12-08T21:17:32.431Z
-current_date: 2026-12-08T21:17:32.431Z
+access_date: 2026-12-09T10:10:53.298Z
+current_date: 2026-12-09T10:10:53.298Z
 ---
 
 # Clients and registration (/docs/plugins/oauth-provider/clients)
@@ -324,7 +324,7 @@ oauthProvider({
 })
 ```
 
-Clients whose keys only use algorithms you leave out can no longer authenticate.
+Clients whose keys only use algorithms you leave out can no longer authenticate. Registering or rotating a `private_key_jwt` key set fails when no key uses an accepted algorithm.
 
 ## ### Rotating client keys
 To let a client with inline `jwks` replace them without a user session, set `allowClientKeyRotation: true`. The client then calls `POST /oauth2/client/rotate-keys`. The request body holds `client_assertion`, `client_assertion_type`, and the complete new `jwks`. The assertion must be signed by a current key, and its `aud` must be the rotation endpoint URL.
