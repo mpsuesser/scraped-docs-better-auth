@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/phone-number
 title: "Phone Number"
 description: ""
-access_date: 2026-11-03T21:16:19.098Z
-current_date: 2026-11-03T21:16:19.098Z
+access_date: 2026-12-10T16:29:07.373Z
+current_date: 2026-12-10T16:29:07.373Z
 ---
 
 Phone number plugin
@@ -305,6 +305,27 @@ A function that sends the OTP code to the user's phone number. It takes the phon
 ### expiresIn
 
 The time in seconds after which the OTP code expires. Default is `300` seconds.
+
+### storeOTP
+
+How the OTP code is transformed before it is stored in the verification table. The code sent to the user is unchanged. Default is `"plain"`.
+
+- `"plain"`: stores the code as is.
+- `"hashed"`: stores an unsalted SHA-256 hash of the code. A 6-digit code has only a million values, so anyone who can read the hash can recover the code. Prefer `"encrypted"`.
+- `"encrypted"`: encrypts the code with your auth secret, so a database reader without the secret can't read it.
+- `{ hash }`: hashes the code with a custom deterministic `(otp) => Promise<string>` function.
+- `{ encrypt, decrypt }`: encrypts and decrypts the code with custom `(otp) => Promise<string>` functions.
+
+Changing `storeOTP` invalidates codes already sent, so users with a pending code need to request a new one.
+
+```
+phoneNumber({
+    sendOTP: ({ phoneNumber, code }, ctx) => {
+        // Send the code via SMS
+    },
+    storeOTP: "encrypted", 
+})
+```
 
 ### callbackOnVerification
 
