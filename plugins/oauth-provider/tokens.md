@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/oauth-provider/tokens
 title: "Tokens"
 description: ""
-access_date: 2026-12-03T11:52:19.936Z
-current_date: 2026-12-03T11:52:19.936Z
+access_date: 2026-12-10T22:39:23.836Z
+current_date: 2026-12-10T22:39:23.836Z
 ---
 
 # Tokens, scopes, and resources (/docs/plugins/oauth-provider/tokens)
@@ -282,10 +282,22 @@ oauthProvider({
 })
 ```
 
+A server that does not offer OpenID Connect can store client secrets as hashes. Set `scopes` to a list without `openid` and `storeClientSecret` to `"hashed"` or `{ hash, verify? }`:
+
+```ts title="auth.ts"
+oauthProvider({
+  disableJwtPlugin: true,
+  scopes: ["read", "offline_access"], // [!code highlight]
+  storeClientSecret: "hashed", // [!code highlight]
+})
+```
+
+This server cannot issue ID tokens, so clients cannot request `openid`. To switch an existing deployment, remove `openid` from each client's stored `scopes`, then rotate each client's secret after switching so it is stored as a hash.
+
 ## ## Storage
 By default, your database stores opaque access tokens and refresh tokens as hashes. Client secrets are hashed with the JWT plugin and encrypted without it.
 
-* `storeClientSecret`: `"hashed"` or `{ hash, verify? }` with the JWT plugin; `"encrypted"` or `{ encrypt, decrypt }` without it. The provider fails to start on any other combination.
+* `storeClientSecret`: `"hashed"` or `{ hash, verify? }` with the JWT plugin; `"encrypted"` or `{ encrypt, decrypt }` without it. Without the JWT plugin, hashing is also allowed when `scopes` omits `openid`. The provider fails to start on any other combination.
 * `storeTokens`: `"hashed"` or `{ hash: (token, type) => string }`.
 
 To make issued values recognizable to secret scanners, set `prefix`:

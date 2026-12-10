@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/jwt
 title: "Jwt"
 description: ""
-access_date: 2026-12-09T09:56:42.344Z
-current_date: 2026-12-09T09:56:42.344Z
+access_date: 2026-12-10T22:39:23.836Z
+current_date: 2026-12-10T22:39:23.836Z
 ---
 
 Authenticate users with JWT tokens in services that can't use the session
@@ -478,6 +478,15 @@ jwt({
 	- Available options: `Ed25519`
 		- Default: `Ed25519`
 
+#### Ed25519
+
+- EdDSA with the Ed25519 curve, under its fully specified name
+- No additional properties
+
+`Ed25519` is the [RFC 9864](https://www.rfc-editor.org/rfc/rfc9864.html) name for EdDSA over the Ed25519 curve, which RFC 9864 recommends over the deprecated `EdDSA`. Tokens carry `"alg": "Ed25519"` in their header, and the JWKS publishes the key with the same `alg`. Verifiers compare the two names exactly. A verifier that accepts only `EdDSA` rejects these tokens. Check that your verifiers accept `Ed25519` before you switch.
+
+An Ed25519 key stored without an `alg` stays on `EdDSA`, unless its public JWK has `"alg": "Ed25519"`. To move an existing `EdDSA` deployment to `Ed25519`, follow [Switching signing algorithms](#switching-signing-algorithms).
+
 #### ES256
 
 - ECDSA with the P-256 curve
@@ -541,6 +550,27 @@ ML-DSA keys and signatures are larger than classical ones. The example `/token` 
 | `ML-DSA-87` | 3.5 KB | 6.2 KB | 6.7 KB |
 
 When the [OAuth provider](https://better-auth.com/docs/plugins/oauth-provider) signs ID tokens with an ML-DSA key, it computes the `at_hash` claim with SHAKE256, as the [OpenID Connect Token Hash Algorithms draft](https://openid.net/specs/openid-connect-token-hash-algorithms-1_0.html#section-2) specifies. Relying parties that check `at_hash` must support that digest.
+
+#### Switching signing algorithms
+
+To switch an existing deployment to a new signing algorithm, set `jwks.keyPairConfig` to the new algorithm and keep the outgoing algorithm in `jwks.keyPairConfigs`. For example, to switch from `EdDSA` to `Ed25519`:
+
+```
+jwt({
+  jwks: {
+    keyPairConfig: {
+      alg: "Ed25519",
+    },
+    keyPairConfigs: [
+      { alg: "EdDSA" },
+    ],
+  },
+})
+```
+
+New tokens, including OAuth provider ID tokens, use the new algorithm. Tokens signed before the switch keep verifying.
+
+With a custom [`adapter.getJwks`](#custom-adapter), add a key for the new algorithm to your keyring yourself.
 
 ### Disable private key encryption
 

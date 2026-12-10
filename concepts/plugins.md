@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/concepts/plugins
 title: "Plugins"
 description: ""
-access_date: 2026-09-22T19:36:46.933Z
-current_date: 2026-09-22T19:36:46.933Z
+access_date: 2026-12-10T22:39:23.836Z
+current_date: 2026-12-10T22:39:23.836Z
 ---
 
 Learn how to use and create Better Auth plugins, including defining endpoints, schemas, hooks, middleware, rate limits, trusted origins, and building client plugins with custom actions and atoms.
@@ -345,7 +345,7 @@ The `onRequest` function is called right before the request is made. It takes tw
 Here’s how it works:
 
 - **Continue as Normal**: If you don't return anything, the request will proceed as usual.
-- **Interrupt the Request**: To stop the request and send a response, return an object with a `response` property that contains a `Response` object.
+- **Interrupt the Request**: To stop the request and send a response, return an object with a `response` property that contains a `Response` object. Returning an early response skips routing and skips `onResponse`.
 - **Modify the Request**: You can also return a modified `request` object to change the request before it's sent.
 
 ```

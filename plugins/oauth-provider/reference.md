@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/oauth-provider/reference
 title: "Reference"
 description: ""
-access_date: 2026-12-09T10:10:53.298Z
-current_date: 2026-12-09T10:10:53.298Z
+access_date: 2026-12-10T22:39:23.836Z
+current_date: 2026-12-10T22:39:23.836Z
 ---
 
 OAuth provider options, endpoints, errors, rate limits, extensions, and database schema.
@@ -234,7 +234,7 @@ Resolves a `request_uri` at the authorize endpoint for pushed authorization requ
 
 `storeClientSecret` `"hashed" | "encrypted" | { hash, verify? } | { encrypt, decrypt }`
 
-How client secrets are stored. Hashing requires the JWT plugin; encryption requires `disableJwtPlugin`. Defaults to `"hashed"`, or `"encrypted"` with `disableJwtPlugin`. See [Storage](https://better-auth.com/docs/plugins/oauth-provider/tokens#storage).
+How client secrets are stored. Hashing requires the JWT plugin, or `scopes` without `openid`; encryption requires `disableJwtPlugin`. Defaults to `"hashed"`, or `"encrypted"` with `disableJwtPlugin`. See [Storage](https://better-auth.com/docs/plugins/oauth-provider/tokens#storage).
 
 `storeTokens` `"hashed" | { hash }`
 

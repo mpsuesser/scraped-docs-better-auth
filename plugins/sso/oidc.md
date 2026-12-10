@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/sso/oidc
 title: "Oidc"
 description: ""
-access_date: 2026-11-27T10:52:35.832Z
-current_date: 2026-11-27T10:52:35.832Z
+access_date: 2026-12-10T22:39:23.836Z
+current_date: 2026-12-10T22:39:23.836Z
 ---
 
 # OIDC providers (/docs/plugins/sso/oidc)
@@ -64,6 +64,12 @@ Discovery fills `authorizationEndpoint`, `tokenEndpoint`, `jwksEndpoint`, `userI
 The document must include `issuer`, `authorization_endpoint`, `token_endpoint`, and `jwks_uri`. Providers that support only the implicit flow, which may omit `token_endpoint`, are not supported.
 
 To store your own endpoints without fetching the document, set `skipDiscovery: true` and provide `authorizationEndpoint`, `tokenEndpoint`, and `jwksEndpoint`. If you omit any of the three, Better Auth runs discovery at sign-in.
+
+## ### Signing keys
+Better Auth reuses a provider's signing keys across sign-ins. When the provider rotates its keys:
+
+* A key the provider withdraws keeps verifying tokens for up to 10 minutes.
+* Tokens signed with a new key can fail for up to 30 seconds after the previous fetch. Publish the new key before you start signing with it.
 
 ## ### Trusted origins
 To stop a registrant from making your server call internal services or a cloud metadata address, registration checks these URLs against [`trustedOrigins`](/docs/reference/security#trusted-origins):
