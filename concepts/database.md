@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/concepts/database
 title: "Database"
 description: ""
-access_date: 2026-12-09T17:51:44.721Z
-current_date: 2026-12-09T17:51:44.721Z
+access_date: 2026-12-10T12:59:11.355Z
+current_date: 2026-12-10T12:59:11.355Z
 ---
 
 Learn about database adapters, migrations, secondary storage with Redis, core schema (user, session, account, verification), custom tables, extending schemas, ID generation, database hooks, and plugin schemas.
@@ -12,7 +12,7 @@ Learn about database adapters, migrations, secondary storage with Redis, core sc
 
 Better Auth connects to a database to store data. The database will be used to store data such as users, sessions, and more. Plugins can also define their own database tables to store data.
 
-You can pass a database connection to Better Auth by passing a supported database instance in the database options. You can learn more about supported database adapters in the [Other relational databases](https://better-auth.com/docs/adapters/other-relational-databases) documentation.
+You can connect your database to Better Auth by providing a supported database instance in the database options. You can learn more about supported database adapters in the [Other relational databases](https://better-auth.com/docs/adapters/other-relational-databases) documentation. For database adapters maintained by the community, see [Community Adapters](https://better-auth.com/docs/adapters/community-adapters).
 
 ## CLI
 
