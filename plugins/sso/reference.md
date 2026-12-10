@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/sso/reference
 title: "Reference"
 description: ""
-access_date: 2026-11-10T12:07:46.846Z
-current_date: 2026-11-10T12:07:46.846Z
+access_date: 2026-12-10T23:24:06.673Z
+current_date: 2026-12-10T23:24:06.673Z
 ---
 
 SSO plugin options, provider configuration, endpoints, and database schema.
@@ -56,9 +56,9 @@ Maximum providers each user can register. `0` disables registration. Any signed-
 
 One OIDC callback for every provider, as a path or a full URL. See [Shared redirect URI](https://better-auth.com/docs/plugins/sso/oidc#shared-redirect-uri).
 
-`resolvePrivateKey` `({ providerId, keyId, issuer }) => Promise<{ privateKeyJwk?, privateKeyPem?, kid?, algorithm? }>`
+`resolvePrivateKey` `({ providerId, keyId, issuer }) => Promise<{ privateKeyJwk?, privateKeyPem?, kid?, algorithm? } | { clientAssertion }>`
 
-Returns the signing key for `private_key_jwt`, so keys stay out of the database. Registering a `private_key_jwt` provider fails without it. See [Token endpoint authentication](https://better-auth.com/docs/plugins/sso/oidc#token-endpoint-authentication).
+Returns either the signing key or a `clientAssertion` signing function for `private_key_jwt`, so keys stay out of the database. Registering a `private_key_jwt` provider fails without it. See [Token endpoint authentication](https://better-auth.com/docs/plugins/sso/oidc#token-endpoint-authentication) and [Custom client assertion](https://better-auth.com/docs/plugins/sso/oidc#custom-client-assertion).
 
 `guardProviderMutation` `(input, context) => Awaitable<void>`
 
