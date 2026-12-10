@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/oauth-provider/clients
 title: "Clients"
 description: ""
-access_date: 2026-12-09T10:10:53.298Z
-current_date: 2026-12-09T10:10:53.298Z
+access_date: 2026-12-10T22:59:23.093Z
+current_date: 2026-12-10T22:59:23.093Z
 ---
 
 # Clients and registration (/docs/plugins/oauth-provider/clients)
@@ -316,7 +316,7 @@ The client sends `client_assertion_type=urn:ietf:params:oauth:client-assertion-t
 A client whose clock runs ahead of the provider's can send an `nbf` that is still in the future when the provider checks it, and one whose clock runs behind can send an `exp` that has already passed. Both fail with `401 invalid_client` and "client assertion signature verification failed". To accept a small skew, set `assertionClockTolerance` to the number of seconds to allow. It defaults to `0` and is capped at `60`. The provider keeps each `jti` until the assertion's `exp` plus the tolerance, so a replayed assertion is still rejected.
 
 ## ### Signing algorithms
-By default, the provider accepts assertions signed with `RS256`, `RS384`, `RS512`, `PS256`, `PS384`, `PS512`, `ES256`, `ES384`, `ES512`, or `EdDSA`, and lists them in its discovery metadata. To change the list, set `assertionSigningAlgorithms`:
+By default, the provider accepts assertions signed with `RS256`, `RS384`, `RS512`, `PS256`, `PS384`, `PS512`, `ES256`, `ES384`, `ES512`, `EdDSA`, or `Ed25519`, and lists them in its discovery metadata. To change the list, set `assertionSigningAlgorithms`:
 
 ```ts title="auth.ts"
 oauthProvider({
