@@ -2,87 +2,87 @@
 url: https://better-auth.com/llms.txt/docs/plugins/generic-oauth
 title: "Generic Oauth"
 description: ""
-access_date: 2026-11-11T13:57:42.658Z
-current_date: 2026-11-11T13:57:42.658Z
+access_date: 2026-12-10T03:14:19.097Z
+current_date: 2026-12-10T03:14:19.097Z
 ---
-
-# Generic OAuth (/docs/plugins/generic-oauth)
 
 Authenticate users with any OAuth provider
 
-
-
 The Generic OAuth plugin lets you add any OAuth 2.0 or OpenID Connect (OIDC) provider to your application. Providers are registered as first-class social providers and use the standard `signIn.social` flow, with PKCE and issuer validation enabled by default.
 
-> Use [SSO](/docs/plugins/sso) instead when each organization brings its own identity provider or needs SAML. To let other apps sign in with your app, use the [OAuth Provider](/docs/plugins/oauth-provider) plugin.
+## When to Use This Plugin
 
-## ## When to Use This Plugin
 Use the Generic OAuth plugin when:
 
-* Your provider is not one of the [built-in social providers](/docs/concepts/oauth) (Google, GitHub, Discord, etc.)
-* You need to connect to a corporate identity provider (Keycloak, Okta, Auth0, Microsoft Entra ID)
-* You want to support a provider with custom or non-standard OAuth endpoints
+- Your provider is not one of the [built-in social providers](https://better-auth.com/docs/concepts/oauth) (Google, GitHub, Discord, etc.)
+- You need to connect to a corporate identity provider (Keycloak, Okta, Auth0, Microsoft Entra ID)
+- You want to support a provider with custom or non-standard OAuth endpoints
 
 If your provider is already built-in, use `socialProviders` in your auth config instead; built-in providers support mobile id-token sign-in and have provider-specific optimizations.
 
-## ### Customization Options
+### Customization Options
+
 Every aspect of the OAuth flow can be overridden:
 
-| Need                                                           | Config field                                                 |
-| -------------------------------------------------------------- | ------------------------------------------------------------ |
-| Provider uses non-standard token exchange (GET, custom params) | `getToken`                                                   |
-| Provider returns a non-standard user profile                   | `getUserInfo`                                                |
-| You need to map profile fields to your user model              | `mapProfileToUser`                                           |
-| Provider requires extra authorization parameters               | `authorizationUrlParams`                                     |
-| Provider requires extra token parameters                       | `tokenUrlParams`                                             |
-| Provider requires custom HTTP headers                          | `discoveryHeaders`, `authorizationHeaders`                   |
-| Provider does not support OIDC discovery                       | Set `authorizationUrl`, `tokenUrl`, `userInfoUrl` explicitly |
-| Provider uses a non-standard immutable user identifier         | Set `accountSubject`                                         |
-| Provider rejects PKCE                                          | Set `pkce: false`                                            |
+| Need | Config field |
+| --- | --- |
+| Provider uses non-standard token exchange (GET, custom params) | `getToken` |
+| Provider returns a non-standard user profile | `getUserInfo` |
+| You need to map profile fields to your user model | `mapProfileToUser` |
+| Provider requires extra authorization parameters | `authorizationUrlParams` |
+| Provider requires extra token parameters | `tokenUrlParams` |
+| Provider requires custom HTTP headers | `discoveryHeaders`, `authorizationHeaders` |
+| Provider does not support OIDC discovery | Set `authorizationUrl`, `tokenUrl`, `userInfoUrl` explicitly |
+| Provider uses a non-standard immutable user identifier | Set `accountSubject` |
+| Provider rejects PKCE | Set `pkce: false` |
 
-## ## Installation
+## Installation
+
 Add the plugin to your auth config.
 
-```ts title="auth.ts"
+```
 import { betterAuth } from "better-auth"
-import { genericOAuth } from "better-auth/plugins" // [!code highlight]
+import { genericOAuth } from "better-auth/plugins"
 
 export const auth = betterAuth({
     // ... other config options
     plugins: [
-        genericOAuth({ // [!code highlight]
-            config: [ // [!code highlight]
-                { // [!code highlight]
-                    providerId: "provider-id", // [!code highlight]
-                    clientId: "test-client-id", // [!code highlight]
-                    clientSecret: "test-client-secret", // [!code highlight]
-                    discoveryUrl: "https://auth.example.com/.well-known/openid-configuration", // [!code highlight]
-                    // ... other config options // [!code highlight]
-                }, // [!code highlight]
-                // Add more providers as needed // [!code highlight]
-            ] // [!code highlight]
-        }) // [!code highlight]
+        genericOAuth({ 
+            config: [ 
+                { 
+                    providerId: "provider-id", 
+                    clientId: "test-client-id", 
+                    clientSecret: "test-client-secret", 
+                    discoveryUrl: "https://auth.example.com/.well-known/openid-configuration", 
+                    // ... other config options
+                }, 
+                // Add more providers as needed
+            ] 
+        }) 
     ]
 })
 ```
 
-## ## Usage
+## Usage
+
 Generic OAuth providers are used through the standard social sign-in flow:
 
-## ### Sign In
-```ts
+### Sign In
+
+```
 await authClient.signIn.social({
     provider: "provider-id",
     callbackURL: "/dashboard",
 })
 ```
 
-You can also pass `additionalData` (a `Record<string, any>`) to round-trip client data through the flow; read it back on the callback with `getOAuthState()` and treat it as untrusted. See [Passing Additional Data Through OAuth Flow](/docs/concepts/oauth#passing-additional-data-through-oauth-flow).
+You can also pass `additionalData` (a `Record<string, any>`) to round-trip client data through the flow; read it back on the callback with `getOAuthState()` and treat it as untrusted. See [Passing Additional Data Through OAuth Flow](https://better-auth.com/docs/concepts/oauth#passing-additional-data-through-oauth-flow).
 
-## ### Sign In with an ID Token
+### Sign In with an ID Token
+
 Providers configured with a `discoveryUrl` whose discovery document publishes a `jwks_uri` also accept a client-obtained `id_token` directly, skipping the redirect flow. The token is verified against the provider's JWKS before any claims are trusted:
 
-```ts
+```
 await authClient.signIn.social({
     provider: "provider-id",
     idToken: {
@@ -95,23 +95,26 @@ The ID token must include `email` unless a custom `getUserInfo` provides it. An 
 
 Providers configured with explicit endpoints instead of `discoveryUrl` do not support this path and return `ID_TOKEN_NOT_SUPPORTED`.
 
-## ### Link Account
-```ts
+### Link Account
+
+```
 await authClient.linkSocial({
     provider: "provider-id",
     callbackURL: "/settings",
 })
 ```
 
-## ### Handle OAuth Callback
+### Handle OAuth Callback
+
 The plugin uses the core OAuth callback route at `/callback/:providerId`. This means by default `${baseURL}/api/auth/callback/:providerId` will be used as the callback URL. Make sure your OAuth provider is configured to use this URL.
 
 Unlike built-in providers, the `:providerId` parameter is required and must match your configured provider ID.
 
-## ## Validate OAuth User Info
-Use [`user.validateUserInfo`](/docs/concepts/users-accounts#callbacks) to reject Generic OAuth users before Better Auth creates a user (`create-user`), links a new account (`link-account`), or signs an existing user back in (`sign-in`). On the `sign-in` action it receives the fresh provider email and profile, so a domain or org check can reject a user whose provider identity later moved out of bounds. Check `source.oauth?.providerId` to scope validation to a specific Generic OAuth provider, and use `source.oauth?.profile` for provider-specific profile fields.
+## Validate OAuth User Info
 
-```ts title="auth.ts"
+Use [`user.validateUserInfo`](https://better-auth.com/docs/concepts/users-accounts#callbacks) to reject Generic OAuth users before Better Auth creates a user (`create-user`), links a new account (`link-account`), or signs an existing user back in (`sign-in`). On the `sign-in` action it receives the fresh provider email and profile, so a domain or org check can reject a user whose provider identity later moved out of bounds. Check `source.oauth?.providerId` to scope validation to a specific Generic OAuth provider, and use `source.oauth?.profile` for provider-specific profile fields.
+
+```
 import { betterAuth } from "better-auth";
 import { genericOAuth } from "better-auth/plugins";
 
@@ -147,16 +150,17 @@ export const auth = betterAuth({
 
 Return nothing to allow the OAuth flow. Return an object with `error` to reject it. Redirect-based OAuth flows send the rejection to the configured error URL, while programmatic flows return a `403` API error.
 
-## ### RP-Initiated Logout
+### RP-Initiated Logout
+
 For OIDC providers that expose an `end_session_endpoint`, `authClient.signOut()` will clear the Better Auth session and then redirect the browser to the provider logout endpoint. When you use `discoveryUrl`, the endpoint is read from the provider discovery document. You can also configure it manually with `endSessionEndpoint`.
 
-```ts
+```
 await authClient.signOut()
 ```
 
 Pass `callbackURL` to ask the provider to return the user to your app after logout. The URL must be registered with your provider as a post-logout redirect URI.
 
-```ts
+```
 await authClient.signOut({
   callbackURL: "/login",
 })
@@ -166,7 +170,7 @@ If multiple linked providers support RP-Initiated Logout, Better Auth redirects 
 
 To handle the provider navigation yourself, set `disableRedirect` and use the returned `url`.
 
-```ts
+```
 const { data } = await authClient.signOut({
   disableRedirect: true,
 })
@@ -178,7 +182,7 @@ if (data?.url) {
 
 To keep sign-out local to Better Auth, disable provider logout for that config.
 
-```ts
+```
 genericOAuth({
   config: [{
     providerId: "provider-id",
@@ -190,16 +194,19 @@ genericOAuth({
 })
 ```
 
-## ## Provider Helpers
-For built-in and community-maintained provider helpers, see [Other Social Providers](/docs/authentication/other-social-providers#provider-helpers).
+## Provider Helpers
 
-## ## Configuration
+For built-in and community-maintained provider helpers, see [Other Social Providers](https://better-auth.com/docs/authentication/other-social-providers#provider-helpers).
+
+## Configuration
+
 When adding the plugin to your auth config, you can register multiple OAuth providers using provider helpers or custom configurations.
 
-## ### Manual Configuration
+### Manual Configuration
+
 Each provider configuration object supports the following options:
 
-```ts
+```
 import type {
   OAuthAccountKeyContext,
   OAuth2Tokens,
@@ -234,14 +241,15 @@ interface GenericOAuthConfig {
 }
 ```
 
-## ### Other Provider Configurations
+### Other Provider Configurations
+
 **providerId**: A unique string to identify the OAuth provider configuration.
 
 **accountSubject**: (Optional) Resolves the immutable user identifier assigned by the provider. OpenID Connect discovery providers use the verified `sub` field by default. Plain OAuth providers use `id`. Better Auth does not switch between those fields at runtime. Set this resolver when a provider uses another field, such as `account_id`. The resolver receives the OAuth tokens and raw provider profile, and can return a string or number.
 
 `mapProfileToUser` cannot set the account subject. This keeps local profile mapping separate from account recognition.
 
-**discoveryUrl**: (Optional) URL to fetch the provider's OAuth 2.0/OIDC configuration. If provided, endpoints like `authorizationUrl`, `tokenUrl`, and `userInfoUrl` will be auto-discovered at server startup. When the discovery document publishes a `jwks_uri`, `id_token`s returned by the provider are verified against it (signature, issuer, audience, and advertised signing algorithms) before their claims are used; a token that fails verification rejects the sign-in. Discovery providers also bind the `id_token` to the authorization request with a server-generated OIDC `nonce` and reject a callback whose `id_token` does not echo it. Better Auth skips a provider when discovery returns invalid verification metadata, or when discovery leaves no usable authorization endpoint or token exchange after applying explicit endpoints and `getToken`, while keeping other authentication features available. A skipped provider is retried on the next sign-in, callback, or account-linking request that names it, and works again once discovery succeeds. Until then, sign-in and account linking return `PROVIDER_NOT_FOUND`, and callbacks redirect with `error=oauth_provider_not_found`. Explicit endpoints act as a fallback while discovery is temporarily unavailable.
+**discoveryUrl**: (Optional) URL to fetch the provider's OAuth 2.0/OIDC configuration. If provided, endpoints like `authorizationUrl`, `tokenUrl`, and `userInfoUrl` will be auto-discovered at server startup. When the discovery document publishes a `jwks_uri`, `id_token` s returned by the provider are verified against it (signature, issuer, audience, and advertised signing algorithms) before their claims are used; a token that fails verification rejects the sign-in. Discovery providers also bind the `id_token` to the authorization request with a server-generated OIDC `nonce` and reject a callback whose `id_token` does not echo it. Better Auth skips a provider when discovery returns invalid verification metadata, or when discovery leaves no usable authorization endpoint or token exchange after applying explicit endpoints and `getToken`, while keeping other authentication features available. A skipped provider is retried on the next sign-in, callback, or account-linking request that names it, and works again once discovery succeeds. Until then, sign-in and account linking return `PROVIDER_NOT_FOUND`, and callbacks redirect with `error=oauth_provider_not_found`. Explicit endpoints act as a fallback while discovery is temporarily unavailable.
 
 **requireIdTokenVerification**: (Optional) Require discovery to provide a usable issuer and `jwks_uri` before registering the provider. Enable this when `accountSubject` or `getUserInfo` derives identity from ID-token claims. If configured discovery is unavailable or incomplete, Better Auth skips the provider instead of falling back to unverified token decoding. Without `discoveryUrl`, missing verification metadata remains an invalid static configuration and initialization fails. The `microsoftEntraId` helper enables this automatically.
 
@@ -267,7 +275,7 @@ interface GenericOAuthConfig {
 
 For providers with non-standard token authentication, use `method: "custom"` to update the request after Better Auth sets the standard grant parameters:
 
-```ts
+```
 tokenEndpointAuth: {
   method: "custom",
   customizeRequest({ body }) {
@@ -307,7 +315,7 @@ Better Auth builds the standard grant parameters, while `customizeRequest` adds 
 
 **refreshTokenParams**: (Optional) Additional body parameters merged into the token endpoint request when refreshing an access token. Accepts a plain object or a (sync or async) function that runs at refresh time, which makes it possible to inject dynamic values such as a `scope`, `audience`, `resource`, or tenant identifier without forcing a new authorization redirect. Examples: Zitadel's `urn:zitadel:iam:org:id:{orgId}` scope on workspace switch or Auth0 `audience` rotation. The function form receives request metadata (headers and cookies) from the triggering request, so request-scoped data can be read directly — callers MUST validate any header- or cookie-derived value against the authenticated user's entitlements before using it as a scope, audience, or tenant claim. `grant_type` and `refresh_token` cannot be overridden, and `client_id` is set by the configured token-endpoint authentication after the merge so it cannot be overridden here either.
 
-```ts
+```
 genericOAuth({
   config: [
     {
@@ -316,7 +324,7 @@ genericOAuth({
       refreshTokenParams: (ctx) => {
         const activeOrg = ctx?.headers?.get("x-active-org");
         return activeOrg
-          ? { scope: `openid profile email urn:zitadel:iam:org:id:${activeOrg}` }
+          ? { scope: \`openid profile email urn:zitadel:iam:org:id:${activeOrg}\` }
           : undefined;
       },
     },
@@ -332,7 +340,7 @@ genericOAuth({
 
 For `private_key_jwt`, set `tokenEndpointAuth.method` to `"private_key_jwt"`. You can provide your own `getClientAssertion` function, or use `createPrivateKeyJwtClientAssertionGetter` to sign an RFC 7523 JWT assertion from a private key:
 
-```ts
+```
 import { createPrivateKeyJwtClientAssertionGetter } from "better-auth/oauth2";
 
 genericOAuth({
@@ -358,7 +366,7 @@ genericOAuth({
 
 You can also return an assertion from another provider:
 
-```ts
+```
 genericOAuth({
     config: [
         {
@@ -383,18 +391,20 @@ genericOAuth({
 
 **discoveryHeaders**: (Optional) Custom headers to include in the discovery request. Useful for providers that require special headers. Better Auth sends these headers only to the origin (scheme, host, and port) of `discoveryUrl`:
 
-* The discovery request follows a redirect only within that origin. If `discoveryUrl` redirects to another origin, discovery fails and Better Auth logs an error. Set `discoveryUrl` to the final URL.
-* The request for the provider's signing keys (`jwks_uri`) gets the headers when `jwks_uri` is on that origin. A `jwks_uri` on another origin gets no headers.
+- The discovery request follows a redirect only within that origin. If `discoveryUrl` redirects to another origin, discovery fails and Better Auth logs an error. Set `discoveryUrl` to the final URL.
+- The request for the provider's signing keys (`jwks_uri`) gets the headers when `jwks_uri` is on that origin. A `jwks_uri` on another origin gets no headers.
 
 **authorizationHeaders**: (Optional) Custom headers to include in requests to the token endpoint, both the authorization code exchange and token refresh. A custom `getToken` replaces the default code exchange, so it must add these headers itself. Useful for providers that require special headers.
 
 **overrideUserInfo**: (Optional) If true, the user's info in your database will be updated with the provider's info every time they sign in. Defaults to `false`.
 
-## ## Advanced Usage
-## ### Custom Token Exchange
+## Advanced Usage
+
+### Custom Token Exchange
+
 For providers with non-standard token endpoints that use GET requests or custom parameters, you can provide a custom `getToken` function:
 
-```ts
+```
 genericOAuth({
   config: [
     {
@@ -407,12 +417,12 @@ genericOAuth({
       getToken: async ({ code, redirectURI }) => {
         // Example: GET request instead of POST
         const response = await fetch(
-          `https://provider.example.com/oauth/token?` +
-          `client_id=${process.env.CUSTOM_CLIENT_ID}&` +
-          `client_secret=${process.env.CUSTOM_CLIENT_SECRET}&` +
-          `code=${code}&` +
-          `redirect_uri=${redirectURI}&` +
-          `grant_type=authorization_code`,
+          \`https://provider.example.com/oauth/token?\` +
+          \`client_id=${process.env.CUSTOM_CLIENT_ID}&\` +
+          \`client_secret=${process.env.CUSTOM_CLIENT_SECRET}&\` +
+          \`code=${code}&\` +
+          \`redirect_uri=${redirectURI}&\` +
+          \`grant_type=authorization_code\`,
           { method: "GET" }
         );
 
@@ -432,8 +442,8 @@ genericOAuth({
         const userId = tokens.raw?.user_id as string;
 
         const response = await fetch(
-          `https://provider.example.com/api/user?` +
-          `access_token=${tokens.accessToken}`
+          \`https://provider.example.com/api/user?\` +
+          \`access_token=${tokens.accessToken}\`
         );
 
         const data = await response.json();
@@ -451,10 +461,11 @@ genericOAuth({
 });
 ```
 
-## ### Custom User Info Fetching
+### Custom User Info Fetching
+
 You can provide a custom `getUserInfo` function to handle specific provider requirements:
 
-```ts
+```
 genericOAuth({
   config: [
     {
@@ -475,10 +486,11 @@ genericOAuth({
 })
 ```
 
-## ### Map User Info Fields
+### Map User Info Fields
+
 If the user info returned by the provider does not match the expected format, or you need to map additional fields, you can use the `mapProfileToUser`:
 
-```ts
+```
 genericOAuth({
   config: [
     {
@@ -495,10 +507,11 @@ genericOAuth({
 })
 ```
 
-## ### Accessing Raw Token Data
+### Accessing Raw Token Data
+
 The `tokens` parameter includes a `raw` field that preserves the original token response from the provider. This is useful for accessing provider-specific fields:
 
-```ts
+```
 getUserInfo: async (tokens) => {
   // Access provider-specific fields
   const customField = tokens.raw?.custom_provider_field as string;
@@ -512,12 +525,13 @@ getUserInfo: async (tokens) => {
 }
 ```
 
-## ### IDP-Initiated Flows
+### IDP-Initiated Flows
+
 Some OAuth providers (e.g., [Clever](https://dev.clever.com/docs/oauth-implementation#initiating-logins)) let the identity provider redirect users to your callback URL without first having the user click a "sign in" button in your app. These callbacks arrive with a `code` parameter but no `state`, which would normally be rejected because the missing `state` breaks the standard CSRF check.
 
 Set `allowIdpInitiated: true` on the provider to accept these flows safely:
 
-```ts title="auth.ts"
+```
 import { betterAuth } from "better-auth";
 import { genericOAuth } from "better-auth/plugins";
 
@@ -542,7 +556,6 @@ When a stateless callback hits `/callback/:providerId`, Better Auth discards the
 
 Leave `allowIdpInitiated` off (the default) for any provider that always initiates the flow from your side — stateless callbacks to those providers indicate malformed or malicious requests and should be rejected.
 
-> Set the global `baseURL` option when enabling `allowIdpInitiated`. IDP-initiated callbacks carry no initiating request body, so the bounce uses `baseURL` as the post-login destination. If `baseURL` is unset, the bounce fails with `CALLBACK_URL_REQUIRED`.
+### Error Handling
 
-## ### Error Handling
 The plugin includes built-in error handling for common OAuth issues. Errors are typically redirected to your application's error page with an appropriate error message in the URL parameters. If the callback URL is not provided, the user will be redirected to Better Auth's default error page.
