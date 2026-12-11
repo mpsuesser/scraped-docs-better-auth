@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/sso/saml
 title: "Saml"
 description: ""
-access_date: 2026-12-10T16:39:08.796Z
-current_date: 2026-12-10T16:39:08.796Z
+access_date: 2026-12-11T07:00:34.522Z
+current_date: 2026-12-11T07:00:34.522Z
 ---
 
 # SAML providers (/docs/plugins/sso/saml)
@@ -208,7 +208,7 @@ sso({
 IdP-initiated sign-ins have no `callbackURL`. When your frontend is on another origin, set `idpInitiatedCallbackUrl`, or users land on the auth server's origin.
 
 ## ## Service provider metadata
-To give the IdP your SP metadata, send it the URL `{baseURL}/sso/saml2/sp/metadata?providerId=…`, or the downloaded file. The URL is a public `GET` endpoint that returns the provider's SP metadata as XML.
+To give the IdP your SP metadata, send it the URL `{baseURL}/sso/saml2/sp/metadata?providerId=…`, or the downloaded file. The URL is a public `GET` endpoint that returns the provider's SP metadata as `application/samlmetadata+xml`.
 
 ```ts
 const response = await auth.api.spMetadata({

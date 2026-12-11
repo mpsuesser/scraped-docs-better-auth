@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/open-api
 title: "Open Api"
 description: ""
-access_date: 2026-12-07T03:40:18.514Z
-current_date: 2026-12-07T03:40:18.514Z
+access_date: 2026-12-11T07:00:34.522Z
+current_date: 2026-12-11T07:00:34.522Z
 ---
 
 # Open API (/docs/plugins/open-api)
@@ -81,4 +81,6 @@ This allows you to display both your application's API and Better Auth's authent
 
 `theme` - Allows you to change the theme of the OpenAPI reference page. Default is `default`.
 
-`nonce` - Allows you to pass a nonce string to the inline scripts for Content Security Policy (CSP) compliance. Default is `undefined`.
+`nonce` - Allows you to pass a nonce string to the script tag and CSP nonce metadata tag for Content Security Policy (CSP) compliance. Default is `undefined`.
+
+`scriptUrl` - Custom root-relative path (such as `"/scalar.js"`) or absolute `http(s)` URL for the Scalar API reference script. By default, Better Auth loads a pinned `@scalar/api-reference` release from jsDelivr with Subresource Integrity (`integrity` and `crossorigin="anonymous"`). When set, the default integrity hash and `crossorigin` attribute are omitted.
