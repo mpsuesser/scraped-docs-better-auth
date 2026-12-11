@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/sso/oidc
 title: "Oidc"
 description: ""
-access_date: 2026-12-11T04:31:25.660Z
-current_date: 2026-12-11T04:31:25.660Z
+access_date: 2026-12-11T11:59:20.126Z
+current_date: 2026-12-11T11:59:20.126Z
 ---
 
 # OIDC providers (/docs/plugins/sso/oidc)
@@ -218,7 +218,7 @@ do {
 } while (cursor);
 ```
 
-Providers it cannot migrate are listed in `failed`. The reason `client_secret_unreadable` means the secret version or `decrypt` function that stored the secret is no longer configured. The method has no HTTP route.
+Providers it cannot migrate are listed in `failed`. The reason `client_secret_unreadable` means the secret version or `decrypt` function that stored the secret is no longer configured. If providers are added or deleted while the migration runs, the call fails with `SSO_CLIENT_SECRET_MIGRATION_CURSOR_STALE`. Restart the script with `cursor` unset; already-migrated secrets are skipped. Because this method only converts between `storeClientSecret` formats and skips secrets already stored in the configured format, keep older Better Auth secret versions or custom keys configured until those secrets are rewritten. The method has no HTTP route.
 
 ## ## Shared redirect URI
 To make every OIDC provider share one callback, set `redirectURI` to a path appended to `baseURL` or to a full URL that routes to this server. Without it, each provider has its own callback at `/sso/callback/{providerId}`.
