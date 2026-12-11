@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/generic-oauth
 title: "Generic Oauth"
 description: ""
-access_date: 2026-12-11T03:53:40.468Z
-current_date: 2026-12-11T03:53:40.468Z
+access_date: 2026-12-11T11:39:12.129Z
+current_date: 2026-12-11T11:39:12.129Z
 ---
 
 # Generic OAuth (/docs/plugins/generic-oauth)
@@ -213,7 +213,7 @@ interface GenericOAuthConfig {
   providerId: string;
   accountSubject?: (
     context: OAuthAccountKeyContext<GenericOAuthUserInfo>,
-  ) => string | number | Promise<string | number>;
+  ) => string | number | Promise<string | number>; // Numbers must be safe integers (Number.isSafeInteger)
   discoveryUrl?: string;
   requireIdTokenVerification?: boolean;
   idTokenSignedResponseAlg?: "HS256" | "HS384" | "HS512";
@@ -240,7 +240,7 @@ interface GenericOAuthConfig {
 ## ### Other Provider Configurations
 **providerId**: A unique string to identify the OAuth provider configuration.
 
-**accountSubject**: (Optional) Resolves the immutable user identifier assigned by the provider. OpenID Connect discovery providers use the verified `sub` field by default. Plain OAuth providers use `id`. Better Auth does not switch between those fields at runtime. Set this resolver when a provider uses another field, such as `account_id`. The resolver receives the OAuth tokens and raw provider profile, and can return a string or number.
+**accountSubject**: (Optional) Resolves the immutable user identifier assigned by the provider. OpenID Connect discovery providers use the verified `sub` field by default. Plain OAuth providers use `id`. Better Auth does not switch between those fields at runtime. Set this resolver when a provider uses another field, such as `account_id`. The resolver receives the OAuth tokens and raw provider profile, and can return a string or a safe integer (`Number.isSafeInteger`). For providers whose numeric identifiers exceed JavaScript's safe integer range, return the identifier as a string so JSON parsing cannot round distinct IDs together.
 
 `mapProfileToUser` cannot set the account subject. This keeps local profile mapping separate from account recognition.
 
