@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/mcp
 title: "Mcp"
 description: ""
-access_date: 2026-12-09T08:52:44.339Z
-current_date: 2026-12-09T08:52:44.339Z
+access_date: 2026-12-11T07:17:33.256Z
+current_date: 2026-12-11T07:17:33.256Z
 ---
 
 Turn your Better Auth server into an OAuth provider for MCP clients
@@ -300,6 +300,6 @@ const handler = createMcpProtectedRequestHandler(
 
 `createMcpProtectedRequestHandler` checks the JWT signature, `iss`, `aud`, and `exp`, and enforces `typ` only when you set it in `jwtVerifyOptions`. Pass `jwtVerifyOptions: { typ: "at+jwt" }` (alongside `requiredClaims: ["azp"]` when verifying tokens from Better Auth's OAuth provider) to validate JWT access tokens per [RFC 9068 §4](https://datatracker.ietf.org/doc/html/rfc9068#section-4) and reject other JWTs signed with the same key.
 
-`createMcpProtectedRequestHandler` returns the same RFC 9728 `WWW-Authenticate` response for unauthenticated requests. Set `requiredScopes` in its options to require scopes; a token missing any of them receives the same `403` `insufficient_scope` challenge as `requireMcpAuth`. Set `challengeScopes` in the same options object to advertise a scope hint on unauthenticated challenges.
+`createMcpProtectedRequestHandler` returns the same RFC 9728 `WWW-Authenticate` response for unauthenticated requests. Set `requiredScopes` in its options to require scopes; a token missing any of them receives the same `403` `insufficient_scope` challenge as `requireMcpAuth`. Set `challengeScopes` in the same options object to advertise a scope hint on unauthenticated challenges. Set `dpop: { required: true }` to reject unbound bearer tokens (`requireMcpAuth` derives this from the matching static entry in `oauthProvider({ resources })` or `mcp({ resources })`, matching RFC 9728 metadata; pass `dpop: { required: true }` explicitly if the flag is enabled only in the database).
 
 Both helpers expose `WWW-Authenticate` to browser clients on other origins. If your CORS layer sets `Access-Control-Expose-Headers`, see [Resource Server](https://better-auth.com/docs/plugins/oauth-provider/resource-server) for what it must include.

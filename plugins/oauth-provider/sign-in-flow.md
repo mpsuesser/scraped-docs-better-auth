@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/oauth-provider/sign-in-flow
 title: "Sign In Flow"
 description: ""
-access_date: 2026-12-10T22:46:31.565Z
-current_date: 2026-12-10T22:46:31.565Z
+access_date: 2026-12-11T07:17:33.256Z
+current_date: 2026-12-11T07:17:33.256Z
 ---
 
 # Sign-in and consent screens (/docs/plugins/oauth-provider/sign-in-flow)
@@ -222,7 +222,7 @@ oauthProvider({
 })
 ```
 
-When the user returns from your page, `shouldRedirect` runs again with `isContinuation: true`. Ask users with several organizations on a new authorization. On continuation, return `false` once the active organization is one the user belongs to. `isContinuation` does not prove a selection was made, so always check the session.
+When the user returns from your page through `/oauth2/continue`, or completes `/oauth2/consent` in the same session, `shouldRedirect` runs again with `isContinuation: true` before consent is saved or an authorization code is issued. Ask users with several organizations on a new authorization. On continuation, return `false` once the active organization is one the user belongs to. `isContinuation` does not prove a selection is still valid, so always check the session and membership.
 
 ```ts title="select-organization.ts"
 await authClient.organization.setActive({ organizationId });

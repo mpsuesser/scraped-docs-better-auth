@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/authentication/cloudflare
 title: "Cloudflare"
 description: ""
-access_date: 2026-10-23T04:17:11.874Z
-current_date: 2026-10-23T04:17:11.874Z
+access_date: 2026-12-11T07:17:33.256Z
+current_date: 2026-12-11T07:17:33.256Z
 ---
 
 # Cloudflare (/docs/authentication/cloudflare)
@@ -164,7 +164,7 @@ export const auth = betterAuth({
 Keep `offline_access` opt-in when Cloudflare access is only needed during sign-in.
 
 ## ### Profile and email verification
-The provider reads the user's profile from the Cloudflare API `/user` endpoint. This returns the user's `id` and `email`, with optional `first_name` and `last_name` fields. The display name is composed from the available name fields and falls back to the email when both are absent. Cloudflare does not provide a profile picture, so `image` is left empty.
+The provider reads the user's profile from the Cloudflare API `/user` endpoint. This returns the user's `id` and `email`, with optional `first_name` and `last_name` fields. The display name is composed from the available name fields and left empty when both are absent; use `mapProfileToUser` if you want a custom fallback. Cloudflare does not provide a profile picture, so `image` is left empty.
 
 Cloudflare's `/user` endpoint does not expose an email-verification status, so the account email is treated as unverified (`emailVerified: false`) by default. If your application verifies the email through another trusted mechanism, return that result from `mapProfileToUser`:
 

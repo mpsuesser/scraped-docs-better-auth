@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/adapters/mssql
 title: "Mssql"
 description: ""
-access_date: 2026-08-18T00:08:46.984Z
-current_date: 2026-08-18T00:08:46.984Z
+access_date: 2026-12-11T07:17:33.256Z
+current_date: 2026-12-11T07:17:33.256Z
 ---
 
 Integrate Better Auth with MS SQL.
@@ -41,15 +41,15 @@ const dialect = new MssqlDialect({
       options: {
         database: 'some_db',
         port: 1433,
-        trustServerCertificate: true,
+        trustServerCertificate: false,
       },
       server: 'localhost',
     }),
-  },
-  TYPES: {
-        ...Tedious.TYPES,
-        DateTime: Tedious.TYPES.DateTime2,
+    TYPES: {
+      ...Tedious.TYPES,
+      DateTime: Tedious.TYPES.DateTime2,
     },
+  },
 })
 
 export const auth = betterAuth({

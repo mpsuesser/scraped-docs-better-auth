@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/oauth-provider/resource-server
 title: "Resource Server"
 description: ""
-access_date: 2026-12-09T08:52:44.339Z
-current_date: 2026-12-09T08:52:44.339Z
+access_date: 2026-12-11T07:17:33.256Z
+current_date: 2026-12-11T07:17:33.256Z
 ---
 
 # Protect your API (/docs/plugins/oauth-provider/resource-server)
@@ -142,6 +142,8 @@ const replayStore = createDpopReplayStore(await auth.$context);
 // Pass it with the other options, as in the example above:
 // verifyAccessTokenRequest(input, { jwksUrl, verifyOptions, dpop: { replayStore } })
 ```
+
+To reject unbound bearer tokens and accept only DPoP-bound access tokens with a valid proof, set `dpop.required: true` in `verifyAccessTokenRequest`.
 
 ## ## JWT or opaque tokens
 Your provider issues a JWT access token when the request names a `resource` and the JWT plugin is enabled. If either is missing, it issues an opaque token.

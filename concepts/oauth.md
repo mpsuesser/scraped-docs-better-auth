@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/concepts/oauth
 title: "Oauth"
 description: ""
-access_date: 2026-11-19T05:13:29.609Z
-current_date: 2026-11-19T05:13:29.609Z
+access_date: 2026-12-11T07:17:33.256Z
+current_date: 2026-12-11T07:17:33.256Z
 ---
 
 # OAuth (/docs/concepts/oauth)
@@ -444,7 +444,7 @@ export const auth = betterAuth({
 });
 ```
 
-> Placeholder emails are not contact addresses. Plugins that send mail (password reset, magic link, email verification, organization invites) cannot deliver to them. Use a domain you control or the reserved `.invalid` domain so no real inbox is ever addressed by mistake.
+> Placeholder emails are not contact addresses. Plugins that send mail (password reset, magic link, email verification, organization invites) cannot deliver to them. Better Auth reserves `placeholder.invalid` and its subdomains for internally synthesized addresses and rejects them on email sign-up, change-email, and change-email verification-token redemption, including server-side `auth.api` calls. Use a domain you control or the reserved `.invalid` domain so no real inbox is ever addressed by mistake.
 
 ## ### Provider-specific notes
 * **Apple**: persist the email the first time you see it. Apple provides no user-info endpoint, so if you don't store it on first sign-in you cannot retrieve it later. Both `email_verified` and `is_private_email` are serialized as **strings** (`"true"` / `"false"`), not booleans.

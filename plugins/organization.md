@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/organization
 title: "Organization"
 description: ""
-access_date: 2026-11-03T21:16:19.098Z
-current_date: 2026-11-03T21:16:19.098Z
+access_date: 2026-12-11T07:17:33.256Z
+current_date: 2026-12-11T07:17:33.256Z
 ---
 
 The organization plugin allows you to manage your organization's members and teams.
@@ -841,7 +841,7 @@ The team ID to invite the user to.
 
 When a user receives an invitation email, they can click on the invitation link to accept the invitation. The invitation link should include the invitation ID, which will be used to accept the invitation.
 
-Make sure to call the `acceptInvitation` function after the user is logged in.
+Make sure to call the `acceptInvitation` function after the user is logged in. If the signed-in user is already a member of the organization, `acceptInvitation` returns `USER_IS_ALREADY_A_MEMBER_OF_THIS_ORGANIZATION` and leaves the invitation pending.
 
 POST/organization/accept-invitation
 

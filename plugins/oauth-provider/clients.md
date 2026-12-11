@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/oauth-provider/clients
 title: "Clients"
 description: ""
-access_date: 2026-12-10T22:59:23.093Z
-current_date: 2026-12-10T22:59:23.093Z
+access_date: 2026-12-11T07:17:33.256Z
+current_date: 2026-12-11T07:17:33.256Z
 ---
 
 # Clients and registration (/docs/plugins/oauth-provider/clients)
@@ -355,6 +355,8 @@ To limit which client actions a signed-in user may take, define `clientPrivilege
 
 It receives `action` (`create`, `read`, `update`, `delete`, `list`, `rotate`, or `configure-client-credentials-scopes`), `user`, `session`, `headers`, and, for an existing client, `clientId`. `clientId` comes from the request. It does not prove that the client exists or who owns it.
 
+Client management endpoints require a stored session on stateful deployments. Synthetic sessions created outside the session store (such as API-key sessions) receive a 401 response, and `/oauth2/register` falls through to initial-access-token or unauthenticated registration instead of treating them as a user session.
+
 Ownership is checked after this callback, so returning `true` does not grant access to another owner's client. There is one exception. An `adminUpdateOAuthClient` call that changes only `client_credentials_scopes` can change another owner's client when the callback approves both `update` and `configure-client-credentials-scopes`.
 
 ```ts title="auth.ts"
@@ -362,7 +364,10 @@ oauthProvider({
   clientPrivileges: async ({ headers, session }) => {
     if (!session?.activeOrganizationId) return false;
     const member = await auth.api.getActiveMember({ headers });
-    return member?.role === "owner";
+    return (
+      member?.organizationId === session.activeOrganizationId &&
+      member.role === "owner"
+    );
   },
 })
 ```
