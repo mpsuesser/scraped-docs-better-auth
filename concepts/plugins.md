@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/concepts/plugins
 title: "Plugins"
 description: ""
-access_date: 2026-12-10T22:39:23.836Z
-current_date: 2026-12-10T22:39:23.836Z
+access_date: 2026-12-11T03:53:40.468Z
+current_date: 2026-12-11T03:53:40.468Z
 ---
 
 Learn how to use and create Better Auth plugins, including defining endpoints, schemas, hooks, middleware, rate limits, trusted origins, and building client plugins with custom actions and atoms.
@@ -583,6 +583,31 @@ const myPlugin = () => {
 ```
 
 If `allowedRoles` is omitted, any organization member is accepted. Members with multiple roles are authorized when any one of their roles matches.
+
+#### deriveEncryptionKey
+
+Derives a key from the Better Auth secret for one purpose, so a value your plugin encrypts for that purpose cannot be decrypted as another. Pass a label unique to your plugin, and use the key with `symmetricEncrypt` and `symmetricDecrypt`. In an endpoint, pass `ctx.context`.
+
+```
+import type { AuthContext } from "better-auth";
+import {
+    deriveEncryptionKey,
+    symmetricDecrypt,
+    symmetricEncrypt,
+} from "better-auth/crypto";
+
+const PURPOSE = "my-plugin:api-token";
+
+export function encryptApiToken(context: AuthContext, apiToken: string) {
+    const key = deriveEncryptionKey(context.secretConfig, PURPOSE);
+    return symmetricEncrypt({ key, data: apiToken });
+}
+
+export function decryptApiToken(context: AuthContext, stored: string) {
+    const key = deriveEncryptionKey(context.secretConfig, PURPOSE);
+    return symmetricDecrypt({ key, data: stored });
+}
+```
 
 ## Creating a client plugin
 
