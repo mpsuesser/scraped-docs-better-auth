@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/jwt
 title: "Jwt"
 description: ""
-access_date: 2026-12-10T22:39:23.836Z
-current_date: 2026-12-10T22:39:23.836Z
+access_date: 2026-12-11T03:20:55.664Z
+current_date: 2026-12-11T03:20:55.664Z
 ---
 
 Authenticate users with JWT tokens in services that can't use the session
@@ -604,6 +604,8 @@ jwt({
 - `rotationInterval`: The interval in seconds to rotate the key pair.
 - `gracePeriod`: The period in seconds to keep the old key pair valid after rotation. This is useful to allow clients to verify tokens signed by the old key pair. The default value is 30 days.
 
+When you enable `rotationInterval` on an existing deployment, a key older than the interval is rotated at the next signature, and the old key stays in the JWKS for the grace period. With a custom `adapter`, keys without an expiry are not rotated. If an OAuth resource pins the old key with `signingKeyId`, pin it to the new key after rotation.
+
 ### Modify JWT payload
 
 By default the entire user object is added to the JWT payload. You can modify the payload by providing a function to the `definePayload` option.
@@ -654,10 +656,10 @@ jwt({
       // This overrides the default database query
       return await yourCustomStorage.getAllKeys()
     },
-    createJwk: async (ctx, webKey) => {
+    createJwk: async (data, ctx) => {
       // Custom implementation to create a new key
       // This overrides the default database insert
-      return await yourCustomStorage.createKey(webKey)
+      return await yourCustomStorage.createKey(data)
     }
   }
 })

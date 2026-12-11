@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/adapters/prisma
 title: "Prisma"
 description: ""
-access_date: 2026-11-05T19:36:04.032Z
-current_date: 2026-11-05T19:36:04.032Z
+access_date: 2026-12-11T03:20:55.664Z
+current_date: 2026-12-11T03:20:55.664Z
 ---
 
 Integrate Better Auth with Prisma.
@@ -173,6 +173,8 @@ The Better Auth CLI updates your Prisma schema but does not apply the migration.
 npx prisma migrate dev --name add-better-auth
 npx prisma generate
 ```
+
+On SQL Server, a bare `String` field holds at most 1,000 characters, which OAuth tokens can exceed. If your `Account` model has bare `accessToken`, `refreshToken`, or `idToken` fields, add `@db.NVarChar(Max)` to them, then create and apply a migration.
 
 ## Joins
 

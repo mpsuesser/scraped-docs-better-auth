@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/generic-oauth
 title: "Generic Oauth"
 description: ""
-access_date: 2026-12-10T03:31:00.170Z
-current_date: 2026-12-10T03:31:00.170Z
+access_date: 2026-12-11T03:20:55.664Z
+current_date: 2026-12-11T03:20:55.664Z
 ---
 
 # Generic OAuth (/docs/plugins/generic-oauth)
@@ -94,6 +94,8 @@ await authClient.signIn.social({
 The ID token must include `email` unless a custom `getUserInfo` provides it. An `accessToken` or `refreshToken` sent with it is ignored.
 
 Providers configured with explicit endpoints instead of `discoveryUrl` do not support this path and return `ID_TOKEN_NOT_SUPPORTED`.
+
+Set [`disableIdTokenSignIn`](#other-provider-configurations) to `true` on a discovery provider to reject client-submitted ID tokens with `ID_TOKEN_NOT_SUPPORTED` while keeping redirect sign-in and account linking.
 
 ## ### Link Account
 ```ts
@@ -327,6 +329,8 @@ genericOAuth({
 **disableImplicitSignUp**: (Optional) If true, disables automatic sign-up for new users. Sign-in must be explicitly requested with sign-up intent.
 
 **disableSignUp**: (Optional) If true, disables sign-up for new users entirely. Only existing users can sign in.
+
+**disableIdTokenSignIn**: (Optional) If true, rejects client-submitted `idToken` sign-in and account linking for this provider with `ID_TOKEN_NOT_SUPPORTED`, while keeping redirect flows working.
 
 **authentication**: (Optional) Secret-based token request authentication. Can be `'basic'` or `'post'`. Defaults to `'post'`. `'basic'` requires `clientSecret`. For token endpoint methods beyond client secrets, configure `tokenEndpointAuth`.
 
