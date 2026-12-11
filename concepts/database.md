@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/concepts/database
 title: "Database"
 description: ""
-access_date: 2026-12-11T04:31:25.660Z
-current_date: 2026-12-11T04:31:25.660Z
+access_date: 2026-12-11T19:57:43.616Z
+current_date: 2026-12-11T19:57:43.616Z
 ---
 
 Learn about database adapters, migrations, secondary storage with Redis, core schema (user, session, account, verification), custom tables, extending schemas, ID generation, database hooks, and plugin schemas.
@@ -847,6 +847,8 @@ There are two types of hooks you can define:
 	- Endpoints whose reply hides whether an account exists, such as password reset and the email OTP and phone number reset requests, send nothing and return their usual reply.
 		- The OAuth authorization endpoint redirects to the client with `error=server_error`.
 		- Optional records, such as a trusted device or the `set-ott` header on sign-in, are skipped, and sign-in still succeeds.
+
+In opaque sign-up (`requireEmailVerification: true` or `autoSignIn: false`) and immediate `changeEmail` (`updateEmailWithoutVerification: true`), a `before` hook returning `false` (or stripping or resetting `email` on immediate `changeEmail`) returns the normal success response without writing or sending email. Throw an `APIError` from the hook to return an error (403 errors during opaque sign-up still return the generic response).
 
 OTP verification in the email OTP, phone number, and two-factor plugins also updates the `verification` row to count each attempt. The `update` hooks receive the stored value as `<code>:<attempts>`, with the code hashed or encrypted when the plugin's `storeOTP` option asks for it. If `update.before` returns `false`, the attempt isn't counted and the guess fails with a server error without being compared. With [secondary storage](#secondary-storage) only, attempts are counted outside the row and these hooks don't run.
 
