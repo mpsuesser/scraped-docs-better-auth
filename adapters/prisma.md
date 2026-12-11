@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/adapters/prisma
 title: "Prisma"
 description: ""
-access_date: 2026-12-11T03:20:55.664Z
-current_date: 2026-12-11T03:20:55.664Z
+access_date: 2026-12-11T03:35:15.370Z
+current_date: 2026-12-11T03:35:15.370Z
 ---
 
 Integrate Better Auth with Prisma.
@@ -175,6 +175,8 @@ npx prisma generate
 ```
 
 On SQL Server, a bare `String` field holds at most 1,000 characters, which OAuth tokens can exceed. If your `Account` model has bare `accessToken`, `refreshToken`, or `idToken` fields, add `@db.NVarChar(Max)` to them, then create and apply a migration.
+
+On MySQL, a bare `String` field holds at most 191 characters, which list and JSON fields such as OAuth redirect URIs can exceed. Add `@db.Text` to those fields that are not unique or indexed, remove any `@default(...)` on them, then create and apply a migration.
 
 ## Joins
 
