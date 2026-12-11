@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/organization
 title: "Organization"
 description: ""
-access_date: 2026-12-11T07:17:33.256Z
-current_date: 2026-12-11T07:17:33.256Z
+access_date: 2026-12-11T08:58:02.555Z
+current_date: 2026-12-11T08:58:02.555Z
 ---
 
 The organization plugin allows you to manage your organization's members and teams.
@@ -1382,6 +1382,8 @@ const canCreateProjectAndCreateSale =
     role: "admin",
   });
 ```
+
+Each permission check deduplicates the member's roles and requested actions and enforces per-check bounds of up to 64 distinct roles per member, 64 resources, and 256 distinct actions. Server checks that exceed these limits return `400` with `TOO_MANY_MEMBER_ROLES` or `PERMISSION_CHECK_LIMIT_EXCEEDED`, while `checkRolePermission` returns `false`.
 
 ---
 

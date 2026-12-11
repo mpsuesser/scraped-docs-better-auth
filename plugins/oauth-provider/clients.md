@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/oauth-provider/clients
 title: "Clients"
 description: ""
-access_date: 2026-12-11T07:29:46.858Z
-current_date: 2026-12-11T07:29:46.858Z
+access_date: 2026-12-11T08:58:02.555Z
+current_date: 2026-12-11T08:58:02.555Z
 ---
 
 # Clients and registration (/docs/plugins/oauth-provider/clients)
@@ -360,14 +360,24 @@ Client management endpoints require a stored session on stateful deployments. Sy
 Ownership is checked after this callback, so returning `true` does not grant access to another owner's client. There is one exception. An `adminUpdateOAuthClient` call that changes only `client_credentials_scopes` can change another owner's client when the callback approves both `update` and `configure-client-credentials-scopes`.
 
 ```ts title="auth.ts"
+import { isAPIError } from "better-auth/api";
+
 oauthProvider({
   clientPrivileges: async ({ headers, session }) => {
     if (!session?.activeOrganizationId) return false;
-    const member = await auth.api.getActiveMember({ headers });
-    return (
-      member?.organizationId === session.activeOrganizationId &&
-      member.role === "owner"
-    );
+    try {
+      const member = await auth.api.getActiveMember({ headers });
+      const roles = member.role.split(",").map((role) => role.trim());
+      return (
+        member.organizationId === session.activeOrganizationId &&
+        roles.includes("owner")
+      );
+    } catch (error) {
+      if (isAPIError(error) && error.statusCode === 400) {
+        return false;
+      }
+      throw error;
+    }
   },
 })
 ```
@@ -382,7 +392,7 @@ oauthProvider({
 })
 ```
 
-The active organization can outlive membership. `clientPrivileges` runs first and receives the request headers, so check membership there, as in the example above.
+When `clientReference` returns `session?.activeOrganizationId`, also define [`clientPrivileges`](#client-crud-privileges) to verify current organization membership on each request, as in the example above. A cached session cookie or an external database change can keep an `activeOrganizationId` after membership ends, and organization read endpoints do not clear it.
 
 An organization can relate to a client in two ways:
 

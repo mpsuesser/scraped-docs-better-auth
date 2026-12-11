@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/stripe
 title: "Stripe"
 description: ""
-access_date: 2026-11-03T21:16:19.098Z
-current_date: 2026-11-03T21:16:19.098Z
+access_date: 2026-12-11T08:58:02.555Z
+current_date: 2026-12-11T08:58:02.555Z
 ---
 
 Stripe plugin for Better Auth to manage subscriptions and payments.
@@ -133,6 +133,8 @@ Make sure to select at least these events:
 - `customer.subscription.created`
 - `customer.subscription.updated`
 - `customer.subscription.deleted`
+
+If you accept delayed-notification payment methods in Checkout (such as ACH Direct Debit or bank transfers), enable `checkout.session.async_payment_succeeded` so `onSubscriptionComplete` runs once payment settles. You can also enable `checkout.session.async_payment_failed` to update failed pending checkouts promptly.
 
 Save the webhook signing secret provided by Stripe and add it to your environment variables as `STRIPE_WEBHOOK_SECRET`.
 
@@ -576,10 +578,12 @@ subscription: {
 
 The plugin automatically handles common webhook events:
 
-- `checkout.session.completed`: Updates subscription status after checkout
+- `checkout.session.completed`: Activates the subscription after checkout completes with payment (`payment_status` other than `unpaid`)
+- `checkout.session.async_payment_succeeded` *(for delayed-notification payment methods)*: Activates a delayed-payment checkout subscription and runs `onSubscriptionComplete` once payment clears
+- `checkout.session.async_payment_failed` *(optional)*: Syncs a pending subscription row's status (such as `incomplete_expired`) when a delayed checkout payment fails, keeping the row rather than deleting it
 - `customer.subscription.created`: Creates a subscription when created outside the checkout flow
-- `customer.subscription.updated`: Updates subscription details when changed
-- `customer.subscription.deleted`: Marks subscription as canceled
+- `customer.subscription.updated`: Syncs the matched subscription from Stripe's current subscription state
+- `customer.subscription.deleted`: Marks the matched subscription as canceled
 
 You can also handle custom events:
 

@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/bearer
 title: "Bearer"
 description: ""
-access_date: 2026-11-10T07:35:20.842Z
-current_date: 2026-11-10T07:35:20.842Z
+access_date: 2026-12-11T08:58:02.555Z
+current_date: 2026-12-11T08:58:02.555Z
 ---
 
 # Bearer Token Authentication (/docs/plugins/bearer)
@@ -143,6 +143,9 @@ export async function handler(req, res) {
   // ...
 }
 ```
+
+## ## Combining Bearer Tokens with Cookies
+Bearer tokens are resolved before `hooks.before` runs so hooks and endpoints see the same session. When a server session store (`database` or `secondaryStorage`) is configured, sending both an active session cookie and an active Bearer token for different sessions returns `400 Bad Request` (`CONFLICTING_SESSION_CREDENTIALS`); omit one credential or clear the stored token before retrying. With a server session store, pairing an active session cookie with an expired or revoked Bearer token preserves the cookie session. Requests with matching credentials for the same session, or with an invalid Bearer signature alongside a valid cookie, continue to succeed.
 
 ## ## Options
 **requireSignature** (boolean): Require the token to be signed. Default: `false`.

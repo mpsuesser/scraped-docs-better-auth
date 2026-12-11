@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/scim/reference
 title: "Reference"
 description: ""
-access_date: 2026-12-11T07:17:33.256Z
-current_date: 2026-12-11T07:17:33.256Z
+access_date: 2026-12-11T08:58:02.555Z
+current_date: 2026-12-11T08:58:02.555Z
 ---
 
 SCIM options, endpoints, resource behavior, and database schema.
@@ -323,7 +323,7 @@ Each `members[].value` must contain a SCIM User ID from the same connection. Mem
 
 ## Filters and pagination
 
-Collection filters accept from one to 10 equality expressions joined by `and`. Each expression uses `attribute eq "value"`. Attribute names and operators are case-insensitive, and attributes may include the core schema prefix.
+Collection filters accept up to 4,096 characters and from one to 10 equality expressions joined by `and`. Each expression uses `attribute eq "value"`. Attribute names and operators are case-insensitive, and attributes may include the core schema prefix.
 
 | Resource | Supported equality filters |
 | --- | --- |
@@ -339,11 +339,11 @@ Authorization: Bearer <token>
 
 Logical `or` and `not`, presence filters, comparison operators, and parentheses are not supported. Unsupported syntax returns `invalidFilter`.
 
-Pagination uses a one-based `startIndex` and a nonnegative `count`. Both collections default to `startIndex=1` and `count=100`. The server caps `count` at 100.
+Pagination uses a one-based `startIndex` and a nonnegative `count`. Both collections default to `startIndex=1` and `count=100`. The server caps `count` at 100 and rejects `startIndex` values above 100,000 with `400 Bad Request` (`scimType: "invalidValue"`). Connections with more than 100,000 resources should use filtered queries.
 
 ## Response attributes
 
-Use `attributes` or `excludedAttributes` to select response fields. Each parameter accepts a comma-separated list of case-insensitive paths, including `name.givenName`, `emails.value`, and `members.value`. The parameters cannot be combined, and `schemas` and `id` always remain in a projected resource.
+Use `attributes` or `excludedAttributes` to select response fields. Each parameter accepts a comma-separated list of up to 128 case-insensitive attribute paths (up to 256 characters per path and 8,192 characters total), including `name.givenName`, `emails.value`, and `members.value`. The parameters cannot be combined, and `schemas` and `id` always remain in a projected resource.
 
 ```
 GET /api/auth/scim/v2/Groups?startIndex=1&count=25&excludedAttributes=members
