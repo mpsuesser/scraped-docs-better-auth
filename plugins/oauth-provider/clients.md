@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/oauth-provider/clients
 title: "Clients"
 description: ""
-access_date: 2026-12-11T08:58:02.555Z
-current_date: 2026-12-11T08:58:02.555Z
+access_date: 2026-12-11T13:24:22.183Z
+current_date: 2026-12-11T13:24:22.183Z
 ---
 
 # Clients and registration (/docs/plugins/oauth-provider/clients)
@@ -293,7 +293,7 @@ await auth.api.adminCreateOAuthClient({
 
 Prefer inline `jwks` for clients whose host you do not control.
 
-* `jwks` must be a JWK Set object with a non-empty `keys` array of public signing keys. EC keys use P-256, P-384, or P-521, OKP keys use Ed25519, and AKP keys must include `alg` and `pub`.
+* `jwks` must be a JWK Set object with a non-empty `keys` array of public signing keys, at most 100 keys, and at most 64 KiB when serialized as UTF-8 JSON. The same 100-key and 64 KiB caps apply to key sets fetched from `jwks_uri`. EC keys use P-256, P-384, or P-521, OKP keys use Ed25519, and AKP keys must include `alg` and `pub`.
 * `jwks_uri` must be an HTTPS URL on a public host. Its origin must be in [`trustedOrigins`](/docs/reference/options#trustedorigins), unless it matches the origin of a URL `client_id` registered through a client discovery, or the discovery explicitly allows the key origin as described below. `trustedOrigins` applies to the whole app. That origin is then also trusted for redirects and requests.
 * A CIMD client whose keys are on another origin can be allowed with the CIMD plugin's [`isCrossOriginJwksUriAllowed`](/docs/plugins/cimd#key-set-origin) instead. Better Auth calls it only for a `jwks_uri` that the rule above rejects, and only a resolved `true` allows it. Keep it narrow: match the client origin and the key origin together. A CIMD document is written by the client, and Better Auth fetches its `jwks_uri` without the metadata document's fetch limits. Custom client discoveries can implement the same hook. Clients registered without a discovery, including those created through Dynamic Client Registration, still need `trustedOrigins`.
 
@@ -305,8 +305,8 @@ The client sends `client_assertion_type=urn:ietf:params:oauth:client-assertion-t
 
 | Claim | Requirement                                                                                                        |
 | ----- | ------------------------------------------------------------------------------------------------------------------ |
-| `iss` | The `client_id`                                                                                                    |
-| `sub` | The `client_id`                                                                                                    |
+| `iss` | Required. Must be a non-empty string matching the `client_id` (at most 255 characters)                             |
+| `sub` | Required. Must match `iss` and the `client_id` (at most 255 characters)                                            |
 | `aud` | The URL of the endpoint that receives the assertion, or the provider's issuer                                      |
 | `exp` | Required. At most `assertionMaxLifetime` (default 300 seconds) from now. Allows `assertionClockTolerance` of skew. |
 | `nbf` | Optional. When present, not in the future. Allows `assertionClockTolerance` of skew.                               |
