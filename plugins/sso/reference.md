@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/sso/reference
 title: "Reference"
 description: ""
-access_date: 2026-12-11T04:18:02.008Z
-current_date: 2026-12-11T04:18:02.008Z
+access_date: 2026-12-11T04:31:25.660Z
+current_date: 2026-12-11T04:31:25.660Z
 ---
 
 SSO plugin options, provider configuration, endpoints, and database schema.
@@ -336,6 +336,8 @@ Paths are relative to your auth base path, `/api/auth` by default.
 | `POST` | `/sso/delete-provider` | Session | Delete a provider and its linked accounts. |
 | `POST` | `/sso/request-domain-verification` | Session | Get a DNS verification token, with domain verification. |
 | `POST` | `/sso/verify-domain` | Session | Check the DNS record, with domain verification. |
+
+`auth.api.migrateSSOClientSecrets` has no HTTP route. Call it from the server to store existing OIDC client secrets as `storeClientSecret` is set. See [Migrate stored secrets](https://better-auth.com/docs/plugins/sso/oidc#migrate-stored-secrets).
 
 For error codes, see [Discovery errors](https://better-auth.com/docs/plugins/sso/oidc#discovery-errors) and [SAML security](https://better-auth.com/docs/plugins/sso/saml-security).
 

@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/concepts/database
 title: "Database"
 description: ""
-access_date: 2026-12-10T20:01:21.938Z
-current_date: 2026-12-10T20:01:21.938Z
+access_date: 2026-12-11T04:31:25.660Z
+current_date: 2026-12-11T04:31:25.660Z
 ---
 
 Learn about database adapters, migrations, secondary storage with Redis, core schema (user, session, account, verification), custom tables, extending schemas, ID generation, database hooks, and plugin schemas.
@@ -130,6 +130,8 @@ betterAuth({
   },
 });
 ```
+
+When verification values live only in secondary storage, a code sent at the moment a correct guess uses the previous one can be lost, and the user needs to request another. Set [`verification.storeInDatabase: true`](https://better-auth.com/docs/reference/options#verification) to avoid this.
 
 ### Redis Storage
 
@@ -845,6 +847,8 @@ There are two types of hooks you can define:
 	- Endpoints whose reply hides whether an account exists, such as password reset and the email OTP and phone number reset requests, send nothing and return their usual reply.
 		- The OAuth authorization endpoint redirects to the client with `error=server_error`.
 		- Optional records, such as a trusted device or the `set-ott` header on sign-in, are skipped, and sign-in still succeeds.
+
+OTP verification in the email OTP, phone number, and two-factor plugins also updates the `verification` row to count each attempt. The `update` hooks receive the stored value as `<code>:<attempts>`, with the code hashed or encrypted when the plugin's `storeOTP` option asks for it. If `update.before` returns `false`, the attempt isn't counted and the guess fails with a server error without being compared. With [secondary storage](#secondary-storage) only, attempts are counted outside the row and these hooks don't run.
 
 #### 2\. After Hook
 

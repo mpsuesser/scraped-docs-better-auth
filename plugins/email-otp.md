@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/email-otp
 title: "Email Otp"
 description: ""
-access_date: 2026-11-20T20:09:46.201Z
-current_date: 2026-11-20T20:09:46.201Z
+access_date: 2026-12-11T04:31:25.660Z
+current_date: 2026-12-11T04:31:25.660Z
 ---
 
 # Email OTP (/docs/plugins/email-otp)
@@ -657,7 +657,7 @@ export const auth = betterAuth({
 
 * `generateOTP`: A function that generates the OTP. Defaults to a random 6-digit number.
 
-* `allowedAttempts`: The maximum number of attempts allowed for verifying an OTP. Defaults to `3`. After exceeding this limit, the OTP becomes invalid and the user needs to request a new one.
+* `allowedAttempts`: The maximum number of attempts allowed for verifying an OTP. Defaults to `3`. Every wrong guess counts, including guesses made at the same time, and a successful `checkVerificationOtp()` call doesn't use an attempt. Once the limit is reached, further attempts return `TOO_MANY_ATTEMPTS` until the OTP expires or a new one is sent.
 
 ```ts title="auth.ts"
 import { betterAuth } from "better-auth"
@@ -677,7 +677,7 @@ When the maximum attempts are exceeded, the `verifyOTP`, `signIn.emailOtp`, `ver
 
 * `resendStrategy`: Controls what happens when a user requests a new OTP while an existing one is still valid. Defaults to `"rotate"`.
   * `"rotate"`: Always generates a new OTP (default behavior).
-  * `"reuse"`: Resends the same OTP and extends its expiry. This prevents multiple valid codes from existing simultaneously when emails are delayed. Only works when the OTP is recoverable (`plain`, `encrypted`, or custom encrypt/decrypt). Falls back to `"rotate"` when the OTP is hashed. If the allowed attempts have been exhausted, a fresh OTP is generated instead of reusing the exhausted one.
+  * `"reuse"`: Resends the same OTP and extends its expiry. With secondary storage only (when `verification.storeInDatabase` is not `true`), the resent code keeps its original expiry; set `verification.storeInDatabase: true` to extend it. This prevents multiple valid codes from existing simultaneously when emails are delayed. Only works when the OTP is recoverable (`plain`, `encrypted`, or custom encrypt/decrypt). Falls back to `"rotate"` when the OTP is hashed. If the allowed attempts have been exhausted, a fresh OTP is generated instead of reusing the exhausted one.
 
 ```ts title="auth.ts"
 import { betterAuth } from "better-auth"

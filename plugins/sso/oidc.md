@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/sso/oidc
 title: "Oidc"
 description: ""
-access_date: 2026-12-11T04:18:02.008Z
-current_date: 2026-12-11T04:18:02.008Z
+access_date: 2026-12-11T04:31:25.660Z
+current_date: 2026-12-11T04:31:25.660Z
 ---
 
 # OIDC providers (/docs/plugins/sso/oidc)
@@ -200,7 +200,25 @@ sso({
 });
 ```
 
-Existing secrets keep working and are stored the new way when their provider's OIDC config is next updated. Keep the Better Auth secret versions or `decrypt` function that stored them configured, as described in [secret rotation](/docs/reference/security#secret-rotation).
+Existing secrets keep working and are stored the new way when their provider's OIDC config is next updated or when you [migrate them](#migrate-stored-secrets). Keep the Better Auth secret versions or `decrypt` function that stored them configured, as described in [secret rotation](/docs/reference/security#secret-rotation).
+
+## ### Migrate stored secrets
+To store existing secrets the way `storeClientSecret` is set now, call `auth.api.migrateSSOClientSecrets` from a server script once every server runs the new setting. It needs a database adapter with native transactions and async-context support.
+
+```ts title="migrate-sso-secrets.ts"
+let cursor: string | undefined;
+do {
+	const result = await auth.api.migrateSSOClientSecrets({
+		body: { cursor, limit: 100 },
+	});
+	for (const { providerId, reason } of result.failed) {
+		console.warn(`Could not migrate ${providerId}: ${reason}`);
+	}
+	cursor = result.nextCursor ?? undefined;
+} while (cursor);
+```
+
+Providers it cannot migrate are listed in `failed`. The reason `client_secret_unreadable` means the secret version or `decrypt` function that stored the secret is no longer configured. The method has no HTTP route.
 
 ## ## Shared redirect URI
 To make every OIDC provider share one callback, set `redirectURI` to a path appended to `baseURL` or to a full URL that routes to this server. Without it, each provider has its own callback at `/sso/callback/{providerId}`.

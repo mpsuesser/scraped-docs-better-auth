@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/phone-number
 title: "Phone Number"
 description: ""
-access_date: 2026-12-10T16:29:07.373Z
-current_date: 2026-12-10T16:29:07.373Z
+access_date: 2026-12-11T04:31:25.660Z
+current_date: 2026-12-11T04:31:25.660Z
 ---
 
 Phone number plugin
@@ -434,7 +434,7 @@ Whether the phone number is verified or not
 
 ### OTP Verification Attempts
 
-The phone number plugin includes a built-in protection against brute force attacks by limiting the number of verification attempts for each OTP code.
+The phone number plugin includes a built-in protection against brute force attacks by limiting the number of verification attempts for each OTP code. Every wrong code counts, including codes submitted at the same time.
 
 ```
 phoneNumber({
@@ -445,8 +445,7 @@ phoneNumber({
 
 When a user exceeds the allowed number of verification attempts:
 
-- The OTP code is automatically deleted
-- Further verification attempts will return a 403 (Forbidden) status with "Too many attempts" message
+- Further verification attempts will return a 403 (Forbidden) status with "Too many attempts" message, until the code expires
 - The user will need to request a new OTP code to continue
 
 Example error response after exceeding attempts:
