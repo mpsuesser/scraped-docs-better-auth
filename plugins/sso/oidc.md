@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/sso/oidc
 title: "Oidc"
 description: ""
-access_date: 2026-12-10T23:24:06.673Z
-current_date: 2026-12-10T23:24:06.673Z
+access_date: 2026-12-11T04:18:02.008Z
+current_date: 2026-12-11T04:18:02.008Z
 ---
 
 # OIDC providers (/docs/plugins/sso/oidc)
@@ -179,6 +179,28 @@ When you return `clientAssertion`, Better Auth sends your JWT unchanged without 
 > 
 > * Set `aud` to the `tokenEndpoint` you receive, as in the example, so the assertion is valid only where Better Auth sends it.
 > * Return an assertion issued elsewhere, such as a workload identity token, only for providers you control.
+
+## ## Encrypt client secrets
+To encrypt each provider's `clientSecret` in the database, set `storeClientSecret` to `"encrypted"`. The key is derived from your Better Auth secret.
+
+```ts title="auth.ts"
+sso({
+	storeClientSecret: "encrypted", // [!code highlight]
+});
+```
+
+To use your own key management service, pass `encrypt` and `decrypt` functions instead.
+
+```ts title="auth.ts"
+sso({
+	storeClientSecret: {
+		encrypt: (clientSecret) => kms.encrypt(clientSecret), // [!code highlight]
+		decrypt: (storedSecret) => kms.decrypt(storedSecret), // [!code highlight]
+	},
+});
+```
+
+Existing secrets keep working and are stored the new way when their provider's OIDC config is next updated. Keep the Better Auth secret versions or `decrypt` function that stored them configured, as described in [secret rotation](/docs/reference/security#secret-rotation).
 
 ## ## Shared redirect URI
 To make every OIDC provider share one callback, set `redirectURI` to a path appended to `baseURL` or to a full URL that routes to this server. Without it, each provider has its own callback at `/sso/callback/{providerId}`.

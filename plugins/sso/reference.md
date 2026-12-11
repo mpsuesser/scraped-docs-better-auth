@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/sso/reference
 title: "Reference"
 description: ""
-access_date: 2026-12-10T23:24:06.673Z
-current_date: 2026-12-10T23:24:06.673Z
+access_date: 2026-12-11T04:18:02.008Z
+current_date: 2026-12-11T04:18:02.008Z
 ---
 
 SSO plugin options, provider configuration, endpoints, and database schema.
@@ -59,6 +59,10 @@ One OIDC callback for every provider, as a path or a full URL. See [Shared redir
 `resolvePrivateKey` `({ providerId, keyId, issuer }) => Promise<{ privateKeyJwk?, privateKeyPem?, kid?, algorithm? } | { clientAssertion }>`
 
 Returns either the signing key or a `clientAssertion` signing function for `private_key_jwt`, so keys stay out of the database. Registering a `private_key_jwt` provider fails without it. See [Token endpoint authentication](https://better-auth.com/docs/plugins/sso/oidc#token-endpoint-authentication) and [Custom client assertion](https://better-auth.com/docs/plugins/sso/oidc#custom-client-assertion).
+
+`storeClientSecret` `"plain" | "encrypted" | { encrypt, decrypt }`
+
+How OIDC client secrets are stored. `"encrypted"` uses a key derived from your Better Auth secret, and `{ encrypt, decrypt }` uses your own functions. Defaults to `"plain"`. See [Encrypt client secrets](https://better-auth.com/docs/plugins/sso/oidc#encrypt-client-secrets).
 
 `guardProviderMutation` `(input, context) => Awaitable<void>`
 
@@ -397,7 +401,7 @@ string
 
 \-
 
-OIDC configuration as a JSON string, including the client secret, unencrypted
+OIDC configuration as a JSON string, including the client secret, which is unencrypted unless \`storeClientSecret\` is \`"encrypted"\` or custom functions
 
 samlConfig?
 
