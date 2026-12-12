@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/captcha
 title: "Captcha"
 description: ""
-access_date: 2026-10-01T14:52:58.336Z
-current_date: 2026-10-01T14:52:58.336Z
+access_date: 2026-12-12T15:36:27.952Z
+current_date: 2026-12-12T15:36:27.952Z
 ---
 
 Captcha plugin
@@ -108,7 +108,7 @@ initBotId({
 });
 ```
 
-BotID uses the browser's full request path. The plugin's `endpoints` option omits the Better Auth base path, as in `/sign-in/email`. Keep both in sync if you change `basePath` or `endpoints`.
+BotID uses the browser's full request path. The plugin's default endpoints omit the Better Auth base path, as in `/sign-in/email`. Keep both in sync if you change `basePath` or `endpoints`.
 
 With BotID initialized in the browser, sign in normally without a captcha token header:
 
@@ -139,7 +139,8 @@ it validates the captcha token on the server, by calling the captcha provider's 
 
 - **`provider` (required)**: your captcha provider.
 - **`secretKey` (required for all providers except `vercel-botid`)**: your provider's secret key used for the server-side validation.
-- `endpoints` (optional): Choose which paths require CAPTCHA. By default, CAPTCHA protects `/sign-up/email`, `/sign-in/email`, and `/request-password-reset`. Requests to other paths don't require CAPTCHA. When you set `endpoints`, include every path you want to protect because it replaces the defaults. You can use exact paths or wildcard patterns like `/sign-in/*` for one segment and `/sign-in/**` for nested routes.
+- `endpoints` (optional): By default, CAPTCHA protects `/sign-up/email`, `/sign-in/email`, and `/request-password-reset` under the auth base path. A non-root path in `baseURL` or `BETTER_AUTH_URL` takes precedence over `basePath`, which defaults to `/api/auth`.
+	A non-empty `endpoints` list replaces the defaults. For example, if the auth base path is `/custom/auth`, either `/sign-in/email` or `/custom/auth/sign-in/email` selects the same route. You can also use wildcard patterns like `/sign-in/*` for one segment and `/sign-in/**` for nested routes.
 - `minScore` (optional - only *Google ReCAPTCHA v3*): minimum score threshold. Default is `0.5`.
 - `siteKey` (optional - only *hCaptcha* and *CaptchaFox*): prevents tokens issued on one sitekey from being redeemed elsewhere.
 - `siteVerifyURLOverride` (optional - token-based providers only): overrides the captcha verification URL.
