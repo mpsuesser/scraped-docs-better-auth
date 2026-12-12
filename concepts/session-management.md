@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/concepts/session-management
 title: "Session Management"
 description: ""
-access_date: 2026-12-09T09:56:42.344Z
-current_date: 2026-12-09T09:56:42.344Z
+access_date: 2026-12-12T16:10:27.377Z
+current_date: 2026-12-12T16:10:27.377Z
 ---
 
 # Session Management (/docs/concepts/session-management)
@@ -340,6 +340,10 @@ betterAuth({
   },
 });
 ```
+
+Better Auth preserves the exact spelling of custom user IDs and session tokens even if your secondary storage parses ISO timestamps as dates. Two strings that represent the same instant can identify different users or sessions.
+
+If an older cached session has an ambiguous user ID, Better Auth can recover the ID from a matching, unexpired database session when `storeSessionInDatabase` is enabled. If Better Auth cannot verify the exact user ID or session token, the user must sign in again.
 
 ## ### Storing Sessions in the Database
 By default, Better Auth already stores sessions in the database, however if you provide a secondary storage,
