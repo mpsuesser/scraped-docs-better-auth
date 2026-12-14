@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/oauth-provider
 title: "Oauth Provider"
 description: ""
-access_date: 2026-11-10T12:07:46.846Z
-current_date: 2026-11-10T12:07:46.846Z
+access_date: 2026-12-14T12:59:06.476Z
+current_date: 2026-12-14T12:59:06.476Z
 ---
 
 Make your app an OAuth 2.1 and OpenID Connect provider that other apps sign in with.
@@ -137,6 +137,27 @@ To verify access tokens in your API, use `oauthProviderResourceClient`; see [Pro
 The authorize endpoint redirects to `loginPage` when the user has no session, and to `consentPage` when the client needs the user's approval. Both receive a signed copy of the authorization request.
 
 On your login page, sign the user in as usual. When the session is created, the plugin continues the authorization request. On your consent page, call `authClient.oauth2.consent`. On both pages, the auth client sends the browser to the next step, so your pages need no redirect code. To build both, see [Sign-in and consent screens](https://better-auth.com/docs/plugins/oauth-provider/sign-in-flow).
+
+## Error page
+
+When the authorize endpoint cannot trust the client or its `redirect_uri`, it shows the error to the user instead of redirecting to the client. Better Auth sends these errors to `onAPIError.errorURL`, which defaults to its built-in page at `/api/auth/error`.
+
+With `NODE_ENV=production`, the built-in page redirects to your app's root path with the error in the query string, unless you set `onAPIError.customizeDefaultErrorPage`. To show these errors on a page of your own, set `errorURL`:
+
+```
+import { betterAuth } from "better-auth";
+
+export const auth = betterAuth({
+  onAPIError: {
+    errorURL: "/auth/error", 
+  },
+  plugins: [
+    // ...
+  ],
+});
+```
+
+Your page receives `error` and `error_description` in the query string. Render them as plain text: anyone can link to the page with values of their choosing.
 
 ## Run your first flow
 
