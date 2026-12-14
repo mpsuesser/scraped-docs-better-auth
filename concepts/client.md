@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/concepts/client
 title: "Client"
 description: ""
-access_date: 2026-12-12T12:44:47.114Z
-current_date: 2026-12-12T12:44:47.114Z
+access_date: 2026-12-14T22:13:23.764Z
+current_date: 2026-12-14T22:13:23.764Z
 ---
 
 Learn how to set up the Better Auth client for React, Vue, Svelte, and other frameworks, use hooks, configure fetch options, handle errors, and extend with client plugins.
@@ -329,12 +329,6 @@ if(error?.code){
     alert(getErrorMessage(error.code, "en"));
 }
 ```
-
-### Use the client during SSR
-
-To read a session on the server, call `auth.api.getSession` with the incoming request's headers, as shown below. A module-level client shares its session state across requests.
-
-If you need to call client methods with a user's cookies during SSR, [create a client for that request](https://better-auth.com/docs/integrations/nuxt#use-the-client-during-ssr). Keep cookies and other user-specific headers off shared clients. A single-user client in the [Electron main process](https://better-auth.com/docs/integrations/electron) can stay at module level.
 
 ### SSR Hydration
 

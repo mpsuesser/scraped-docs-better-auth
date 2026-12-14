@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/integrations/next
 title: "Next"
 description: ""
-access_date: 2026-12-09T18:44:06.171Z
-current_date: 2026-12-09T18:44:06.171Z
+access_date: 2026-12-14T22:13:23.764Z
+current_date: 2026-12-14T22:13:23.764Z
 ---
 
 # Next.js integration (/docs/integrations/next)
@@ -313,7 +313,7 @@ export const config = {
 > });
 > ```
 
-Alternatively, you can use the `getCookieCache` helper to get the session object from the cookie cache. It verifies the cache with the same environment variables `betterAuth()` reads: the secrets in `BETTER_AUTH_SECRETS`, and `BETTER_AUTH_SECRET` or `AUTH_SECRET`. To pass them yourself, use its `secrets` or `secret` option.
+Alternatively, you can use the `getCookieCache` helper to get the session object from the cookie cache.
 
 ```ts title="middleware.ts"
 import { getCookieCache } from "better-auth/cookies";

@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/2fa
 title: "2fa"
 description: ""
-access_date: 2026-12-09T18:28:02.106Z
-current_date: 2026-12-09T18:28:02.106Z
+access_date: 2026-12-14T22:13:23.764Z
+current_date: 2026-12-14T22:13:23.764Z
 ---
 
 Enhance your app's security with two-factor authentication.
@@ -254,8 +254,6 @@ export default function UserCard({ password }: { password: string }){
 
 After the user has entered their 2FA code, you can verify it using `twoFactor.verifyTotp` method. `Better Auth` follows standard practice by accepting TOTP codes from one period before and one after the current code, ensuring users can authenticate even with minor time delays on their end.
 
-Each code verifies only once, as [RFC 6238](https://www.rfc-editor.org/rfc/rfc6238#section-5.2) requires. Once a code is accepted, the same code fails with `INVALID_CODE` on any later sign-in, step-up check, or enrollment, even within its time window. This includes a request that accepts the code and then fails for another reason. The user can enter the next code from their authenticator app. If your app verifies a code and then needs the result again, keep the first result instead of verifying the code a second time.
-
 POST/two-factor/verify-totp
 
 ```
@@ -277,7 +275,7 @@ If true, the device will be trusted for 30 days. It'll be refreshed on every sig
 
 #### Importing Existing TOTP Secrets
 
-To import TOTP secrets from another provider, prefix each Base32 secret with `base32:`, encrypt it with your auth secret, and store it in the `twoFactor` table. Then set `twoFactorEnabled: true` on the user. If you set [`storeSecret`](#options), encrypt the prefixed secret with your own `encrypt` function instead.
+To import TOTP secrets from another provider, prefix each Base32 secret with `base32:`, encrypt it with your auth secret, and store it in the `twoFactor` table. Then set `twoFactorEnabled: true` on the user.
 
 ```
 import { symmetricEncrypt } from "better-auth/crypto";
@@ -289,7 +287,7 @@ const secret = await symmetricEncrypt({
 });
 ```
 
-Remove any spaces from the secret before storing it. Imported secrets must use the same `algorithm`, `digits`, and `period` as your TOTP options.
+Remove any spaces from the secret before storing it. Imported secrets must use SHA-1 and the same `digits` and `period` as your TOTP options.
 
 ### OTP
 
@@ -568,41 +566,6 @@ When the account lockout expires; null when the account is not locked.
 these are options for TOTP.
 
 Prop
-
-**Storing the TOTP secret with your own encryption**
-
-By default, the TOTP secret is encrypted with Better Auth's built-in cipher (XChaCha20-Poly1305) and your auth secret. To use your own encryption instead, such as a KMS or a [FIPS 140-3](https://csrc.nist.gov/pubs/fips/140-3/final) validated module, pass `encrypt` and `decrypt` functions to `storeSecret`. Passing only one of them is a startup error.
-
-Secrets that users enrolled before you set `storeSecret` are not re-encrypted, so `decrypt` must also read values the built-in cipher wrote. Mark your own ciphertext with a prefix and send everything else to the built-in cipher. Don't rely on your cipher failing on values it didn't write, because a cipher without authentication can return garbage instead of an error.
-
-```
-import { betterAuth } from "better-auth";
-import { symmetricDecrypt } from "better-auth/crypto";
-import { twoFactor } from "better-auth/plugins";
-
-export const auth = betterAuth({
-    plugins: [
-        twoFactor({
-            totpOptions: {
-                storeSecret: {
-                    encrypt: async (secret) => \`kms:${await kmsEncrypt(secret)}\`,
-                    // The return type lets TypeScript infer \`auth\`, which this function reads.
-                    decrypt: async (storedSecret): Promise<string> => {
-                        if (storedSecret.startsWith("kms:")) {
-                            return kmsDecrypt(storedSecret.slice("kms:".length));
-                        }
-                        // Written by the built-in cipher before \`storeSecret\` was set.
-                        const { secretConfig } = await auth.$context;
-                        return symmetricDecrypt({ key: secretConfig, data: storedSecret });
-                    },
-                },
-            },
-        }),
-    ],
-});
-```
-
-`secretConfig` includes every version in [`secrets`](https://better-auth.com/docs/reference/security#secret-rotation), so the fallback also reads values written before a secret rotation. Keep it until every user has enrolled again. If your requirements forbid the built-in cipher entirely, remove the fallback and have affected users disable and re-enable two-factor authentication.
 
 **OTP options**
 

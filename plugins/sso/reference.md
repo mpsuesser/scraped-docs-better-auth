@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/sso/reference
 title: "Reference"
 description: ""
-access_date: 2026-12-11T04:31:25.660Z
-current_date: 2026-12-11T04:31:25.660Z
+access_date: 2026-12-14T22:13:23.764Z
+current_date: 2026-12-14T22:13:23.764Z
 ---
 
 SSO plugin options, provider configuration, endpoints, and database schema.
@@ -56,13 +56,9 @@ Maximum providers each user can register. `0` disables registration. Any signed-
 
 One OIDC callback for every provider, as a path or a full URL. See [Shared redirect URI](https://better-auth.com/docs/plugins/sso/oidc#shared-redirect-uri).
 
-`resolvePrivateKey` `({ providerId, keyId, issuer }) => Promise<{ privateKeyJwk?, privateKeyPem?, kid?, algorithm? } | { clientAssertion }>`
+`resolvePrivateKey` `({ providerId, keyId, issuer }) => Promise<{ privateKeyJwk?, privateKeyPem?, kid?, algorithm? }>`
 
-Returns either the signing key or a `clientAssertion` signing function for `private_key_jwt`, so keys stay out of the database. Registering a `private_key_jwt` provider fails without it. See [Token endpoint authentication](https://better-auth.com/docs/plugins/sso/oidc#token-endpoint-authentication) and [Custom client assertion](https://better-auth.com/docs/plugins/sso/oidc#custom-client-assertion).
-
-`storeClientSecret` `"plain" | "encrypted" | { encrypt, decrypt }`
-
-How OIDC client secrets are stored. `"encrypted"` uses a key derived from your Better Auth secret, and `{ encrypt, decrypt }` uses your own functions. Defaults to `"plain"`. See [Encrypt client secrets](https://better-auth.com/docs/plugins/sso/oidc#encrypt-client-secrets).
+Returns the signing key for `private_key_jwt`, so keys stay out of the database. Registering a `private_key_jwt` provider fails without it. See [Token endpoint authentication](https://better-auth.com/docs/plugins/sso/oidc#token-endpoint-authentication).
 
 `guardProviderMutation` `(input, context) => Awaitable<void>`
 
@@ -337,8 +333,6 @@ Paths are relative to your auth base path, `/api/auth` by default.
 | `POST` | `/sso/request-domain-verification` | Session | Get a DNS verification token, with domain verification. |
 | `POST` | `/sso/verify-domain` | Session | Check the DNS record, with domain verification. |
 
-`auth.api.migrateSSOClientSecrets` has no HTTP route. Call it from the server to store existing OIDC client secrets as `storeClientSecret` is set. See [Migrate stored secrets](https://better-auth.com/docs/plugins/sso/oidc#migrate-stored-secrets).
-
 For error codes, see [Discovery errors](https://better-auth.com/docs/plugins/sso/oidc#discovery-errors) and [SAML security](https://better-auth.com/docs/plugins/sso/saml-security).
 
 ## Additional provider fields
@@ -403,7 +397,7 @@ string
 
 \-
 
-OIDC configuration as a JSON string, including the client secret, which is unencrypted unless \`storeClientSecret\` is \`"encrypted"\` or custom functions
+OIDC configuration as a JSON string, including the client secret, unencrypted
 
 samlConfig?
 

@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/integrations/electron
 title: "Electron"
 description: ""
-access_date: 2026-12-11T08:58:02.555Z
-current_date: 2026-12-11T08:58:02.555Z
+access_date: 2026-12-14T22:13:23.764Z
+current_date: 2026-12-14T22:13:23.764Z
 ---
 
 # Electron Integration (/docs/integrations/electron)
@@ -695,11 +695,9 @@ electronClient({
 ```
 
 ## #### `storage`
-Storage solution to use to store persistent cookie data.
+Storage solution to use to store session and cookie data.
 
 By default a storage file is generated in the `userData` directory. The name is derived by the project name.
-
-Session-only cookies (such as sign-ins with `rememberMe: false`) are kept in process memory instead of being written to storage, so they end when the app exits.
 
 ```ts title="electron/auth-client.ts"
 electronClient({
@@ -796,6 +794,10 @@ electronClient({
 ```
 
 ## #### `disableCache?`
-Session data is kept in process memory via the client store and is not written to local storage.
+Whether to disable caching the session data locally. (defaults to `false`)
 
-Deprecated: this option has no effect and is retained only for type compatibility.
+```ts title="electron/auth-client.ts"
+electronClient({
+  disableCache: true,
+});
+```

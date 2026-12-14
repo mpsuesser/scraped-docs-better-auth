@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/oauth-provider/sign-in-flow
 title: "Sign In Flow"
 description: ""
-access_date: 2026-12-11T07:17:33.256Z
-current_date: 2026-12-11T07:17:33.256Z
+access_date: 2026-12-14T22:13:23.764Z
+current_date: 2026-12-14T22:13:23.764Z
 ---
 
 # Sign-in and consent screens (/docs/plugins/oauth-provider/sign-in-flow)
@@ -55,7 +55,7 @@ oauthProvider({
 })
 ```
 
-To trust the consent query, verify it on the server before you render the page. The query holds `client_id`, `scope`, and, when requested, `claims`. The helper below keeps only the signed parameters, so your page's own parameters do not break the signature. It reads the provider's secrets from `auth.$context`, so run it only on the server. Passing `secretConfig` also accepts queries signed before a [secret rotation](/docs/reference/options#secrets) while the earlier secret is still configured.
+To trust the consent query, verify it on the server before you render the page. The query holds `client_id`, `scope`, and, when requested, `claims`. The helper below keeps only the signed parameters, so your page's own parameters do not break the signature. It reads the provider's secret from `auth.$context`, so run it only on the server.
 
 ```ts title="consent-query.ts"
 import { verifyOAuthQueryParams } from "@better-auth/oauth-provider";
@@ -67,8 +67,8 @@ export async function getVerifiedConsentQuery(request: Request) {
   const query = new URLSearchParams(
     [...params].filter(([key]) => signed.has(key)),
   ).toString();
-  const { secretConfig } = await auth.$context;
-  if (!(await verifyOAuthQueryParams(query, secretConfig))) return null;
+  const { secret } = await auth.$context;
+  if (!(await verifyOAuthQueryParams(query, secret))) return null;
   return new URLSearchParams(query);
 }
 ```
@@ -222,7 +222,7 @@ oauthProvider({
 })
 ```
 
-When the user returns from your page through `/oauth2/continue`, or completes `/oauth2/consent` in the same session, `shouldRedirect` runs again with `isContinuation: true` before consent is saved or an authorization code is issued. Ask users with several organizations on a new authorization. On continuation, return `false` once the active organization is one the user belongs to. `isContinuation` does not prove a selection is still valid, so always check the session and membership.
+When the user returns from your page, `shouldRedirect` runs again with `isContinuation: true`. Ask users with several organizations on a new authorization. On continuation, return `false` once the active organization is one the user belongs to. `isContinuation` does not prove a selection was made, so always check the session.
 
 ```ts title="select-organization.ts"
 await authClient.organization.setActive({ organizationId });

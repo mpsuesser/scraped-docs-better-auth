@@ -2,15 +2,15 @@
 url: https://better-auth.com/llms.txt/docs/adapters/mongo
 title: "Mongo"
 description: ""
-access_date: 2026-12-08T22:30:12.614Z
-current_date: 2026-12-08T22:30:12.614Z
+access_date: 2026-12-14T22:13:23.764Z
+current_date: 2026-12-14T22:13:23.764Z
 ---
 
 Integrate Better Auth with MongoDB.
 
 MongoDB is a popular NoSQL database that is widely used for building scalable and flexible applications. It provides a flexible schema that allows for easy data modeling and querying.
 
-Before getting started, make sure you have MongoDB 4.2 or later installed and configured. For more information, see [MongoDB Documentation](https://www.mongodb.com/docs/)
+Before getting started, make sure you have MongoDB installed and configured. For more information, see [MongoDB Documentation](https://www.mongodb.com/docs/)
 
 ## Installation
 

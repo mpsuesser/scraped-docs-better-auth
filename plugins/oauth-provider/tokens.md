@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/oauth-provider/tokens
 title: "Tokens"
 description: ""
-access_date: 2026-12-11T08:43:39.043Z
-current_date: 2026-12-11T08:43:39.043Z
+access_date: 2026-12-14T22:13:23.764Z
+current_date: 2026-12-14T22:13:23.764Z
 ---
 
 # Tokens, scopes, and resources (/docs/plugins/oauth-provider/tokens)
@@ -64,17 +64,17 @@ oauthProvider({
 
 A string uses the plugin defaults. An object sets per-resource policy:
 
-| Field                           | Effect                                                                                                                                                                                                   |
-| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `name`                          | Label for admin screens.                                                                                                                                                                                 |
-| `allowedScopes`                 | Requested scopes are narrowed to this list. If none remain, the request fails with `invalid_scope`.                                                                                                      |
-| `accessTokenTtl`                | Access token lifetime in seconds. Defaults to `accessTokenExpiresIn`.                                                                                                                                    |
-| `refreshTokenTtl`               | Refresh token lifetime in seconds. Defaults to `refreshTokenExpiresIn`.                                                                                                                                  |
-| `signingAlgorithm`              | JWS algorithm for this resource's access tokens. Defaults to the JWT plugin's latest key.                                                                                                                |
-| `signingKeyId`                  | Key ID to sign this resource's access tokens with. Token issuance fails once that key expires or rotates, including during the JWKS grace period. Use `signingAlgorithm` when `rotationInterval` is set. |
-| `customClaims`                  | Claims added to every access token for this resource. Reserved JWT claims are stripped.                                                                                                                  |
-| `dpopBoundAccessTokensRequired` | Issue only [DPoP](#dpop)-bound tokens for this resource.                                                                                                                                                 |
-| `disabled`                      | Stop issuing tokens for this resource. Tokens already issued still verify until they expire.                                                                                                             |
+| Field                           | Effect                                                                                              |
+| ------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `name`                          | Label for admin screens.                                                                            |
+| `allowedScopes`                 | Requested scopes are narrowed to this list. If none remain, the request fails with `invalid_scope`. |
+| `accessTokenTtl`                | Access token lifetime in seconds. Defaults to `accessTokenExpiresIn`.                               |
+| `refreshTokenTtl`               | Refresh token lifetime in seconds. Defaults to `refreshTokenExpiresIn`.                             |
+| `signingAlgorithm`              | JWS algorithm for this resource's access tokens. Defaults to the JWT plugin's latest key.           |
+| `signingKeyId`                  | Key ID to sign this resource's access tokens with.                                                  |
+| `customClaims`                  | Claims added to every access token for this resource. Reserved JWT claims are stripped.             |
+| `dpopBoundAccessTokensRequired` | Issue only [DPoP](#dpop)-bound tokens for this resource.                                            |
+| `disabled`                      | Stop issuing tokens for this resource. Tokens already issued still verify until they expire.        |
 
 In a request for several resources, a `signingAlgorithm` or `signingKeyId` set on one of them applies to the whole token, and resources without one do not conflict with it. The request fails with `invalid_request` only when two resources set different values, because one token carries one signature. To fix it, set the same value on both resources, or leave it unset on one of them.
 
@@ -282,22 +282,10 @@ oauthProvider({
 })
 ```
 
-A server that does not offer OpenID Connect can store client secrets as hashes. Set `scopes` to a list without `openid` and `storeClientSecret` to `"hashed"` or `{ hash, verify? }`:
-
-```ts title="auth.ts"
-oauthProvider({
-  disableJwtPlugin: true,
-  scopes: ["read", "offline_access"], // [!code highlight]
-  storeClientSecret: "hashed", // [!code highlight]
-})
-```
-
-This server cannot issue ID tokens, so clients cannot request `openid`. To switch an existing deployment, remove `openid` from each client's stored `scopes`, then rotate each client's secret after switching so it is stored as a hash.
-
 ## ## Storage
 By default, your database stores opaque access tokens and refresh tokens as hashes. Client secrets are hashed with the JWT plugin and encrypted without it.
 
-* `storeClientSecret`: `"hashed"` or `{ hash, verify? }` with the JWT plugin; `"encrypted"` or `{ encrypt, decrypt }` without it. Without the JWT plugin, hashing is also allowed when `scopes` omits `openid`. The provider fails to start on any other combination.
+* `storeClientSecret`: `"hashed"` or `{ hash, verify? }` with the JWT plugin; `"encrypted"` or `{ encrypt, decrypt }` without it. The provider fails to start on any other combination.
 * `storeTokens`: `"hashed"` or `{ hash: (token, type) => string }`.
 
 To make issued values recognizable to secret scanners, set `prefix`:

@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/organization
 title: "Organization"
 description: ""
-access_date: 2026-12-11T08:58:02.555Z
-current_date: 2026-12-11T08:58:02.555Z
+access_date: 2026-12-14T22:13:23.764Z
+current_date: 2026-12-14T22:13:23.764Z
 ---
 
 The organization plugin allows you to manage your organization's members and teams.
@@ -841,7 +841,7 @@ The team ID to invite the user to.
 
 When a user receives an invitation email, they can click on the invitation link to accept the invitation. The invitation link should include the invitation ID, which will be used to accept the invitation.
 
-Make sure to call the `acceptInvitation` function after the user is logged in. If the signed-in user is already a member of the organization, `acceptInvitation` returns `USER_IS_ALREADY_A_MEMBER_OF_THIS_ORGANIZATION` and leaves the invitation pending.
+Make sure to call the `acceptInvitation` function after the user is logged in.
 
 POST/organization/accept-invitation
 
@@ -1382,8 +1382,6 @@ const canCreateProjectAndCreateSale =
     role: "admin",
   });
 ```
-
-Each permission check deduplicates the member's roles and requested actions and enforces per-check bounds of up to 64 distinct roles per member, 64 resources, and 256 distinct actions. Server checks that exceed these limits return `400` with `TOO_MANY_MEMBER_ROLES` or `PERMISSION_CHECK_LIMIT_EXCEEDED`, while `checkRolePermission` returns `false`.
 
 ---
 

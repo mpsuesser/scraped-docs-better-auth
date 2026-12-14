@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/phone-number
 title: "Phone Number"
 description: ""
-access_date: 2026-12-11T04:31:25.660Z
-current_date: 2026-12-11T04:31:25.660Z
+access_date: 2026-12-14T22:13:23.764Z
+current_date: 2026-12-14T22:13:23.764Z
 ---
 
 Phone number plugin
@@ -306,27 +306,6 @@ A function that sends the OTP code to the user's phone number. It takes the phon
 
 The time in seconds after which the OTP code expires. Default is `300` seconds.
 
-### storeOTP
-
-How the OTP code is transformed before it is stored in the verification table. The code sent to the user is unchanged. Default is `"plain"`.
-
-- `"plain"`: stores the code as is.
-- `"hashed"`: stores an unsalted SHA-256 hash of the code. A 6-digit code has only a million values, so anyone who can read the hash can recover the code. Prefer `"encrypted"`.
-- `"encrypted"`: encrypts the code with your auth secret, so a database reader without the secret can't read it.
-- `{ hash }`: hashes the code with a custom deterministic `(otp) => Promise<string>` function.
-- `{ encrypt, decrypt }`: encrypts and decrypts the code with custom `(otp) => Promise<string>` functions.
-
-Changing `storeOTP` invalidates codes already sent, so users with a pending code need to request a new one.
-
-```
-phoneNumber({
-    sendOTP: ({ phoneNumber, code }, ctx) => {
-        // Send the code via SMS
-    },
-    storeOTP: "encrypted", 
-})
-```
-
 ### callbackOnVerification
 
 A function that is called after the phone number is verified. It takes the phone number and the user object as the first argument and a request object as the second argument.
@@ -434,7 +413,7 @@ Whether the phone number is verified or not
 
 ### OTP Verification Attempts
 
-The phone number plugin includes a built-in protection against brute force attacks by limiting the number of verification attempts for each OTP code. Every wrong code counts, including codes submitted at the same time.
+The phone number plugin includes a built-in protection against brute force attacks by limiting the number of verification attempts for each OTP code.
 
 ```
 phoneNumber({
@@ -445,7 +424,8 @@ phoneNumber({
 
 When a user exceeds the allowed number of verification attempts:
 
-- Further verification attempts will return a 403 (Forbidden) status with "Too many attempts" message, until the code expires
+- The OTP code is automatically deleted
+- Further verification attempts will return a 403 (Forbidden) status with "Too many attempts" message
 - The user will need to request a new OTP code to continue
 
 Example error response after exceeding attempts:
