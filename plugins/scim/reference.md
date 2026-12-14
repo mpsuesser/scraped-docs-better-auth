@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/scim/reference
 title: "Reference"
 description: ""
-access_date: 2026-12-11T08:58:02.555Z
-current_date: 2026-12-11T08:58:02.555Z
+access_date: 2026-12-14T06:38:45.128Z
+current_date: 2026-12-14T06:38:45.128Z
 ---
 
 SCIM options, endpoints, resource behavior, and database schema.
@@ -190,6 +190,8 @@ An authenticated token without the required scope receives `403 Forbidden`. An i
 The SCIM base path is `/scim/v2` under your Better Auth base URL. User and Group endpoints require `Authorization: Bearer <token>`. Discovery endpoints are public.
 
 Requests with a body may use `application/scim+json` or `application/json`. Responses use `application/scim+json`. User and Group endpoints authenticate the bearer token and verify its required scope before checking the media type or reading the request body. Authentication, validation, uniqueness, missing-resource, payload-size (`413 Payload Too Large`), and media-type failures use the SCIM Error schema.
+
+For HTTP writes to Users and Groups, `ctx.body` is undefined in `options.hooks.before` and in plugins registered before `scim()`. To inspect the parsed body before a write, put the hook in a plugin registered after `scim()`. After hooks can also read the parsed body. Direct `auth.api` calls pass the supplied body to before hooks.
 
 `POST` and `PUT` bodies must contain exactly one matching core schema URN:
 

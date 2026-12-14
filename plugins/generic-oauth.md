@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/generic-oauth
 title: "Generic Oauth"
 description: ""
-access_date: 2026-12-11T11:39:12.129Z
-current_date: 2026-12-11T11:39:12.129Z
+access_date: 2026-12-14T06:38:45.128Z
+current_date: 2026-12-14T06:38:45.128Z
 ---
 
 # Generic OAuth (/docs/plugins/generic-oauth)
@@ -380,6 +380,8 @@ genericOAuth({
     ],
 }),
 ```
+
+For ML-DSA, choose an algorithm that both your runtime and the provider support. You can pass it directly to the getter. If you declare the options separately, use the algorithm as the type argument, for example `PrivateKeyJwtClientAssertionGetterOptions<"ML-DSA-65">` from `better-auth/oauth2`.
 
 You can also return an assertion from another provider:
 

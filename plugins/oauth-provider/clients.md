@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/oauth-provider/clients
 title: "Clients"
 description: ""
-access_date: 2026-12-11T13:24:22.183Z
-current_date: 2026-12-11T13:24:22.183Z
+access_date: 2026-12-14T06:38:45.128Z
+current_date: 2026-12-14T06:38:45.128Z
 ---
 
 # Clients and registration (/docs/plugins/oauth-provider/clients)
@@ -324,12 +324,14 @@ oauthProvider({
 })
 ```
 
-Clients whose keys only use algorithms you leave out can no longer authenticate. Registering or rotating a `private_key_jwt` key set fails when no key uses an accepted algorithm.
+Before you narrow this list, [rotate client keys](#rotating-client-keys) while the provider still accepts both algorithms. A client with no accepted key can no longer authenticate to rotate its keys. Registration and rotation also require at least one key that uses an accepted algorithm.
 
 ## ### Rotating client keys
 To let a client with inline `jwks` replace them without a user session, set `allowClientKeyRotation: true`. The client then calls `POST /oauth2/client/rotate-keys`. The request body holds `client_assertion`, `client_assertion_type`, and the complete new `jwks`. The assertion must be signed by a current key, and its `aud` must be the rotation endpoint URL.
 
 Any key left out of the new set stops working at once. To roll a key without downtime, first send the old and new keys, then send only the new one. A request that loses a race fails with 409, or 401 if its key was already removed.
+
+If you registered clients on 1.7.30 or earlier, reduce any inline key sets that exceed 100 keys or 64 KiB before upgrading. After the upgrade, a client over either limit receives `400 invalid_client` and cannot authenticate to rotate its keys. The client update endpoints ignore `jwks`, so you must then migrate the stored key set or recreate the registration.
 
 > The provider refuses to start with this option on the memory adapter or with `advanced.database.generateId: "serial"`, because neither enforces single-use assertions.
 
