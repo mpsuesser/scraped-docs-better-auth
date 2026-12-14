@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/community-plugins
 title: "Community Plugins"
 description: ""
-access_date: 2026-12-10T12:59:11.355Z
-current_date: 2026-12-10T12:59:11.355Z
+access_date: 2026-12-14T22:58:15.539Z
+current_date: 2026-12-14T22:58:15.539Z
 ---
 
 Community-built plugins that extend Better Auth.
@@ -16,7 +16,7 @@ To create your own custom plugin, get started by reading our [Create your first 
 
 ## Browse Community Plugins
 
-Showing 54 of 54 plugins
+Showing 55 of 55 plugins
 
 |  | Description |
 | --- | --- |
@@ -74,3 +74,4 @@ Showing 54 of 54 plugins
 | [@seereal/better-auth](https://github.com/SeeReal-email/integrations/tree/main/better-auth)    [![SeeReal](https://github.com/SeeReal-email.png) SeeReal](https://github.com/SeeReal-email) | Blocks disposable, undeliverable and mistyped emails at sign-up, magic link, email OTP and change email using the SeeReal API. Fails open if the API is slow or down. |
 | [vpndetection-better-auth](https://github.com/vpndetection-io/sdk-nodejs-better-auth)    [![VPNDetection](https://github.com/vpndetection-io.png) VPNDetection](https://github.com/vpndetection-io) | Checks the address behind each sign-up with the VPNDetection API and refuses the kinds of address you choose (VPN, Tor, relay, proxy or hosting) with a 403 before the user is created. Fails open if the API is slow or down. |
 | [@agentregistrar/better-auth-wag](https://github.com/agentregistrar/better-auth-wag)    [![Agent Registrar](https://github.com/agentregistrar.png) Agent Registrar](https://github.com/agentregistrar) | OAuth Provider companion plugin for Workload Authorization Grant (WAG / RFC 7523 jwt-bearer) and MCP Enterprise-Managed Authorization (ID-JAG). |
+| [better-auth-claude-billing](https://github.com/uziiuzair/better-auth-claude-billing)    [![Uzair Hayat](https://github.com/uziiuzair.png) Uzair Hayat](https://github.com/uziiuzair) | Claude Platform linked billing: users link their own Claude organization, and the Claude API calls you make for them are billed to it, not you. No API key changes hands. |
