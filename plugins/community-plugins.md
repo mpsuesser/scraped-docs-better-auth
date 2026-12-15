@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/community-plugins
 title: "Community Plugins"
 description: ""
-access_date: 2026-12-14T23:12:49.436Z
-current_date: 2026-12-14T23:12:49.436Z
+access_date: 2026-12-15T13:22:44.506Z
+current_date: 2026-12-15T13:22:44.506Z
 ---
 
 Community-built plugins that extend Better Auth.
@@ -16,7 +16,7 @@ To create your own custom plugin, get started by reading our [Create your first 
 
 ## Browse Community Plugins
 
-Showing 57 of 57 plugins
+Showing 58 of 58 plugins
 
 |  | Description |
 | --- | --- |
@@ -77,3 +77,4 @@ Showing 57 of 57 plugins
 | [better-auth-claude-billing](https://github.com/uziiuzair/better-auth-claude-billing)    [![Uzair Hayat](https://github.com/uziiuzair.png) Uzair Hayat](https://github.com/uziiuzair) | Claude Platform linked billing: users link their own Claude organization, and the Claude API calls you make for them are billed to it, not you. No API key changes hands. |
 | [better-auth-nitro-ui](https://github.com/rohanskalkat/better-auth-nitro-ui)    [![rohanskalkat](https://github.com/rohanskalkat.png) rohanskalkat](https://github.com/rohanskalkat) | Server and client plugins that run Better Auth in NitroUI apps on iOS, Android, and macOS — secure cookie storage, browser OAuth sessions, deep links, and session refetch. |
 | [better-auth-rebac](https://github.com/JonasLaux/better-auth-rebac)    [![Jonas Laux](https://github.com/JonasLaux.png) Jonas Laux](https://github.com/JonasLaux) | Type-safe relationship-based authorization for individual resources, with direct and team roles stored in one PostgreSQL table. |
+| [internetdata-better-auth](https://github.com/internetdata/sdk-nodejs-better-auth)    [![InternetData](https://github.com/internetdata.png) InternetData](https://github.com/internetdata) | Looks up the address behind each sign-up with the InternetData API and refuses the ones your rule matches (a country, a network, or a VPN, proxy, Tor or hosting address) with a 403 before the user is created. Fails open if the API is slow or down. |
