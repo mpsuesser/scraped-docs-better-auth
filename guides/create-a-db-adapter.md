@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/guides/create-a-db-adapter
 title: "Create A Db Adapter"
 description: ""
-access_date: 2026-12-14T22:13:23.764Z
-current_date: 2026-12-14T22:13:23.764Z
+access_date: 2026-12-17T22:02:58.717Z
+current_date: 2026-12-17T22:02:58.717Z
 ---
 
 Learn how to create a custom database adapter for Better-Auth
@@ -341,6 +341,8 @@ findMany: async ({ model, where, limit, select, sortBy, offset, join }) => {
     .orderBy(sortBy);
 };
 ```
+
+Every method that takes `where` receives a flat list of clauses. `connector` is `"AND"` (the default) or `"OR"`. Apply every `AND` clause, and if any clause uses `"OR"`, also require at least one of those to match. The list cannot nest, so `(A AND B) OR C` cannot be expressed.
 
 ### count method
 
