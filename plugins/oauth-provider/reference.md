@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/oauth-provider/reference
 title: "Reference"
 description: ""
-access_date: 2026-12-14T22:13:23.764Z
-current_date: 2026-12-14T22:13:23.764Z
+access_date: 2026-12-17T09:55:35.868Z
+current_date: 2026-12-17T09:55:35.868Z
 ---
 
 OAuth provider options, endpoints, errors, rate limits, extensions, and database schema.
@@ -383,23 +383,27 @@ Companion plugins call `extendOAuthProvider()` from their `init()` hook to add t
 
 ```
 import type { BetterAuthPlugin } from "better-auth";
+import type { OAuthProviderExtension } from "@better-auth/oauth-provider";
 import { extendOAuthProvider } from "@better-auth/oauth-provider";
 
-export const customOAuthExtension = () =>
-  ({
+export const customOAuthExtension = () => {
+  const extension = {
+    grants: {
+      "urn:example:params:oauth:grant-type:custom": async ({ provider }) => {
+        const { client } = await provider.authenticateClient();
+        return provider.issueTokens({ client, scopes: ["openid"] });
+      },
+    },
+    metadata: () => ({ custom_grant_supported: true }),
+  } satisfies OAuthProviderExtension;
+
+  return {
     id: "custom-oauth-extension",
     init(ctx) {
-      extendOAuthProvider(ctx, {
-        grants: {
-          "urn:example:params:oauth:grant-type:custom": async ({ provider }) => {
-            const { client } = await provider.authenticateClient();
-            return provider.issueTokens({ client, scopes: ["openid"] });
-          },
-        },
-        metadata: () => ({ custom_grant_supported: true }),
-      });
+      extendOAuthProvider(ctx, extension);
     },
-  }) satisfies BetterAuthPlugin;
+  } satisfies BetterAuthPlugin;
+};
 ```
 
 - `grants` and `clientAuthentication` must not overlap across extensions. A duplicate grant type, auth method, or assertion type fails at startup. Both are advertised in discovery.
