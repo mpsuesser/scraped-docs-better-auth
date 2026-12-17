@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/jwt
 title: "Jwt"
 description: ""
-access_date: 2026-12-14T22:13:23.764Z
-current_date: 2026-12-14T22:13:23.764Z
+access_date: 2026-12-17T12:12:23.748Z
+current_date: 2026-12-17T12:12:23.748Z
 ---
 
 Authenticate users with JWT tokens in services that can't use the session
@@ -591,6 +591,8 @@ jwt({
   }
 })
 ```
+
+The plugin uses the key returned by `createJwk` immediately for signing. Both `createJwk` and `getJwks` must return `privateKey` in the same format as originally provided to `createJwk`.
 
 When a verifier in the same process reads the keys, `getJwks` receives the request being verified in `ctx.request` and `ctx.headers`. That applies to introspection, revocation, end-session, and `requireMcpAuth`. `oauthProviderResourceClient(auth)` does not pass its request to `getJwks`, so there `ctx` carries only the auth context in `ctx.context`.
 
