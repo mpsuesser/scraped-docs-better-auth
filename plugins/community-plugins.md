@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/community-plugins
 title: "Community Plugins"
 description: ""
-access_date: 2026-12-16T00:31:21.388Z
-current_date: 2026-12-16T00:31:21.388Z
+access_date: 2026-12-18T14:16:04.910Z
+current_date: 2026-12-18T14:16:04.910Z
 ---
 
 Community-built plugins that extend Better Auth.
@@ -16,7 +16,7 @@ To create your own custom plugin, get started by reading our [Create your first 
 
 ## Browse Community Plugins
 
-Showing 59 of 59 plugins
+Showing 60 of 60 plugins
 
 |  | Description |
 | --- | --- |
@@ -79,3 +79,4 @@ Showing 59 of 59 plugins
 | [better-auth-rebac](https://github.com/JonasLaux/better-auth-rebac)    [![Jonas Laux](https://github.com/JonasLaux.png) Jonas Laux](https://github.com/JonasLaux) | Type-safe relationship-based authorization for individual resources, with direct and team roles stored in one PostgreSQL table. |
 | [internetdata-better-auth](https://github.com/internetdata/sdk-nodejs-better-auth)    [![InternetData](https://github.com/internetdata.png) InternetData](https://github.com/internetdata) | Looks up the address behind each sign-up with the InternetData API and refuses the ones your rule matches (a country, a network, or a VPN, proxy, Tor or hosting address) with a 403 before the user is created. Fails open if the API is slow or down. |
 | [@rolebook/better-auth](https://github.com/rolebook-authz/rolebook/tree/main/packages/better-auth)    [![Rolebook](https://github.com/rolebook-authz.png) Rolebook](https://github.com/rolebook-authz) | Authorization for Better Auth applications. Role-based and attribute-based permissions, resource sharing and invitations, with data stored in your own database. |
+| [better-nudge](https://github.com/Benoitded/better-nudge)    [![Benoitded](https://github.com/Benoitded.png) Benoitded](https://github.com/Benoitded) | Reminder email sequences written in code, with a dry run by default, one-click unsubscribe, email preferences, and an admin to preview and switch them live. |
