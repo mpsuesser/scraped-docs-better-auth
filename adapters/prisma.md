@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/adapters/prisma
 title: "Prisma"
 description: ""
-access_date: 2026-12-14T22:13:23.764Z
-current_date: 2026-12-14T22:13:23.764Z
+access_date: 2026-12-18T18:28:42.936Z
+current_date: 2026-12-18T18:28:42.936Z
 ---
 
 Integrate Better Auth with Prisma.
@@ -191,6 +191,12 @@ export const auth = betterAuth({
   },
 });
 ```
+
+## String filters
+
+`contains`, `starts_with`, and `ends_with` match a substring, prefix, or suffix of the field.
+
+On PostgreSQL, MySQL, CockroachDB, and MongoDB, the value is matched as written.
 
 ## Additional Information
 

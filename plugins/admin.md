@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/admin
 title: "Admin"
 description: ""
-access_date: 2026-12-14T22:13:23.764Z
-current_date: 2026-12-14T22:13:23.764Z
+access_date: 2026-12-18T18:28:42.936Z
+current_date: 2026-12-18T18:28:42.936Z
 ---
 
 Admin plugin for Better Auth
@@ -138,7 +138,7 @@ const { data: users, error } = await authClient.admin.listUsers({
     query: {
         searchValue: "some name", // The value to search for.
         searchField: "name", // The field to search in, defaults to email. Can be \`email\` or \`name\`.
-        searchOperator: "contains", // The operator to use for the search. Can be \`contains\`, \`starts_with\` or \`ends_with\`.
+        searchOperator: "contains", // The operator to use for the search. Can be \`contains\`, \`starts_with\` or \`ends_with\`. Matches the value as written.
         limit: 100, // The number of users to return. Defaults to 100.
         offset: 100, // The offset to start from.
         sortBy: "name", // The field to sort by.
@@ -162,7 +162,7 @@ The field to search in, defaults to email. Can be `email` or `name`.
 
 `searchOperator` "contains" | "starts\_with" | "ends\_with"
 
-The operator to use for the search. Can be `contains`, `starts_with` or `ends_with`.
+The operator to use for the search. Can be `contains`, `starts_with` or `ends_with`. Matches the value as written.
 
 `limit` string | number
 
@@ -194,7 +194,7 @@ The operator to use for the filter.
 
 #### Query Filtering
 
-The `listUsers` function supports various filter operators including `eq`, `contains`, `starts_with`, and `ends_with`.
+The `listUsers` function supports filter operators including `eq`, `contains`, `starts_with`, and `ends_with`. `contains`, `starts_with`, and `ends_with` match the search or filter value as written.
 
 #### Pagination
 

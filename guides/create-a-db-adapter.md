@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/guides/create-a-db-adapter
 title: "Create A Db Adapter"
 description: ""
-access_date: 2026-12-17T22:02:58.717Z
-current_date: 2026-12-17T22:02:58.717Z
+access_date: 2026-12-18T18:28:42.936Z
+current_date: 2026-12-18T18:28:42.936Z
 ---
 
 Learn how to create a custom database adapter for Better-Auth
@@ -343,6 +343,8 @@ findMany: async ({ model, where, limit, select, sortBy, offset, join }) => {
 ```
 
 Every method that takes `where` receives a flat list of clauses. `connector` is `"AND"` (the default) or `"OR"`. Apply every `AND` clause, and if any clause uses `"OR"`, also require at least one of those to match. The list cannot nest, so `(A AND B) OR C` cannot be expressed.
+
+`contains`, `starts_with`, and `ends_with` match a substring, prefix, or suffix of the field. Treat `value` as literal text, not a database pattern. The [adapter test suite](#test-your-adapter) asserts this.
 
 ### count method
 
