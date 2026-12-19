@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/guides/create-a-db-adapter
 title: "Create A Db Adapter"
 description: ""
-access_date: 2026-12-18T18:28:42.936Z
-current_date: 2026-12-18T18:28:42.936Z
+access_date: 2026-12-19T03:31:28.018Z
+current_date: 2026-12-19T03:31:28.018Z
 ---
 
 Learn how to create a custom database adapter for Better-Auth
@@ -232,7 +232,7 @@ The `deleteMany` method is used to delete multiple records from the database.
 parameters:
 
 - `model`: The model/table name that the records will be deleted from.
-- `where`: The `where` clause to delete the records by.
+- `where`: The `where` clause to delete the records by. If it is empty, delete every row.
 
 **Returns** `Promise<number>`: the number of records that were deleted.
 
