@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/community-plugins
 title: "Community Plugins"
 description: ""
-access_date: 2026-12-18T14:16:04.910Z
-current_date: 2026-12-18T14:16:04.910Z
+access_date: 2026-12-21T04:13:50.295Z
+current_date: 2026-12-21T04:13:50.295Z
 ---
 
 Community-built plugins that extend Better Auth.
@@ -16,7 +16,7 @@ To create your own custom plugin, get started by reading our [Create your first 
 
 ## Browse Community Plugins
 
-Showing 60 of 60 plugins
+Showing 61 of 61 plugins
 
 |  | Description |
 | --- | --- |
@@ -24,6 +24,8 @@ Showing 60 of 60 plugins
 | [better-auth-harmony](https://github.com/gekorm/better-auth-harmony/)    [![GeKorm](https://github.com/GeKorm.png) GeKorm](https://github.com/GeKorm) | Email & phone normalization and additional validation, blocking over 55,000 temporary email domains. |
 | [validation-better-auth](https://github.com/Daanish2003/validation-better-auth)    [![Daanish2003](https://github.com/Daanish2003.png) Daanish2003](https://github.com/Daanish2003) | Validate API request using any validation library (e.g., Zod, Yup) |
 | [better-auth-localization](https://github.com/marcellosso/better-auth-localization)    [![marcellosso](https://github.com/marcellosso.png) marcellosso](https://github.com/marcellosso) | Localize and customize better-auth messages with easy translation and message override support. |
+| [@evensurface/better-auth-referral](https://github.com/evensurface/better-auth-referral)    [![Shivam Gupta](https://github.com/shivamrun.png) Shivam Gupta](https://github.com/shivamrun) | A Better Auth plugin for adding user referrals to your app. |
+| [@evensurface/better-auth-context-dev](https://github.com/evensurface/better-auth-context-dev)    [![Shivam Gupta](https://github.com/shivamrun.png) Shivam Gupta](https://github.com/shivamrun) | Context.dev OAuth plugin for Better Auth with sign-in, account linking, and access to web search, scraping, and other Context.dev features using the user's authorized workspace credits. |
 | [better-auth-attio-plugin](https://github.com/tobimori/better-auth-attio-plugin)    [![tobimori](https://github.com/tobimori.png) tobimori](https://github.com/tobimori) | Sync your products Better Auth users & workspaces with Attio |
 | [better-auth-cloudflare](https://github.com/zpg6/better-auth-cloudflare)    [![zpg6](https://github.com/zpg6.png) zpg6](https://github.com/zpg6) | Seamlessly integrate with Cloudflare Workers, D1, Hyperdrive, KV, R2, and geolocation services. Includes CLI for project generation, automated resource provisioning on Cloudflare, and database migrations. Supports Next.js, Hono, and more! |
 | [expo-better-auth-passkey](https://github.com/kevcube/expo-better-auth-passkey)    [![kevcube](https://github.com/kevcube.png) kevcube](https://github.com/kevcube) | Better-auth client plugin for using passkeys on mobile platforms in expo apps. Supports iOS, macOS, Android (and web!) by wrapping the existing better-auth passkey client plugin. |
@@ -50,7 +52,6 @@ Showing 60 of 60 plugins
 | [better-near-auth](https://github.com/elliotBraem/better-near-auth)    [![efiz.near](https://github.com/elliotBraem.png) efiz.near](https://github.com/elliotBraem) | Sign in with NEAR plugin with built-in gasless relay for on-chain delegate actions. |
 | [ton-better-auth](https://github.com/mhbdev/ton-better-auth)    [![mhbdev](https://github.com/mhbdev.png) mhbdev](https://github.com/mhbdev) |  |
 | [@dbsc-toolkit/better-auth](https://github.com/SulimanAbdulrazzaq/dbsc-toolkit)    [![SulimanAbdulrazzaq](https://github.com/SulimanAbdulrazzaq.png) SulimanAbdulrazzaq](https://github.com/SulimanAbdulrazzaq) | Device Bound Session Credentials (DBSC) — binds sessions to a device-resident key so a stolen cookie can't be replayed from another machine. Native binding via TPM or Secure Enclave on Chromium 145+, with a Web Crypto polyfill for Firefox, Safari, and older Chromium. |
-| [@marinedotsh/better-auth-referral](https://github.com/marinedotsh/better-auth-referral)    [![Shivam Gupta](https://github.com/shivamrun.png) Shivam Gupta](https://github.com/shivamrun) | A Better Auth plugin for adding user referrals to your app. |
 | [better-auth-instagram](https://github.com/rajatsandeepsen/better-auth-instagram)    [![Rajat Sandeep](https://github.com/rajatsandeepsen.png) Rajat Sandeep](https://github.com/rajatsandeepsen) | Instagram Provider for Better Auth |
 | [better-auth-zoho](https://github.com/rajatsandeepsen/better-auth-zoho)    [![Rajat Sandeep](https://github.com/rajatsandeepsen.png) Rajat Sandeep](https://github.com/rajatsandeepsen) | Zoho Provider for Better Auth |
 | [better-auth-snapchat](https://github.com/rajatsandeepsen/better-auth-snapchat)    [![Rajat Sandeep](https://github.com/rajatsandeepsen.png) Rajat Sandeep](https://github.com/rajatsandeepsen) | Snapchat Provider for Better Auth |
