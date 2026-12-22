@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/concepts/plugins
 title: "Plugins"
 description: ""
-access_date: 2026-12-14T22:13:23.764Z
-current_date: 2026-12-14T22:13:23.764Z
+access_date: 2026-12-22T06:20:10.875Z
+current_date: 2026-12-22T06:20:10.875Z
 ---
 
 Learn how to use and create Better Auth plugins, including defining endpoints, schemas, hooks, middleware, rate limits, trusted origins, and building client plugins with custom actions and atoms.
@@ -147,7 +147,8 @@ For other properties, you can check the [Better Call](https://github.com/bekacru
 - Any function that modifies data should be a `POST` method.
 - Any function that fetches data should be a `GET` method.
 - Make sure to use the `createAuthEndpoint` function to create API endpoints.
-- Make sure your paths are unique to avoid conflicts with other plugins. If you're using a common path, add the plugin name as a prefix to the path. (`/my-plugin/hello-world` instead of `/hello-world`.)
+- Give each endpoint a unique key, such as `getHelloWorld`. If two plugins use the same key, the later plugin replaces the earlier endpoint. Better Auth logs a warning when the replacement changes the HTTP route the endpoint serves.
+- Endpoints with different keys must not share a path and HTTP method. Better Auth logs an error when they do. Prefix common paths with your plugin name, for example `/my-plugin/hello-world`.
 
 ### Schema
 
