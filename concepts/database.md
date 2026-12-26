@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/concepts/database
 title: "Database"
 description: ""
-access_date: 2026-12-14T22:13:23.764Z
-current_date: 2026-12-14T22:13:23.764Z
+access_date: 2026-12-26T12:17:31.157Z
+current_date: 2026-12-26T12:17:31.157Z
 ---
 
 Learn about database adapters, migrations, secondary storage with Redis, core schema (user, session, account, verification), custom tables, extending schemas, ID generation, database hooks, and plugin schemas.
@@ -84,6 +84,12 @@ export const auth = betterAuth({
     },
 });
 ```
+
+## Transactions
+
+A transaction groups multiple writes into a single atomic operation, so either all of them are saved or none are. When transactions are enabled, Better Auth uses them to keep related data consistent, for example when creating a user together with their account.
+
+Support and defaults vary by database adapter. See your adapter's documentation for how to enable them.
 
 ## Secondary Storage
 

@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/email-otp
 title: "Email Otp"
 description: ""
-access_date: 2026-12-14T22:13:23.764Z
-current_date: 2026-12-14T22:13:23.764Z
+access_date: 2026-12-26T12:17:31.157Z
+current_date: 2026-12-26T12:17:31.157Z
 ---
 
 # Email OTP (/docs/plugins/email-otp)
@@ -314,6 +314,8 @@ type verifyEmailOTP = {
 }
 ```
 
+`verifyEmail()` does not sign in users whose email is already verified. To sign in with a code, use [`signIn.emailOtp()`](#sign-in-with-otp).
+
 ## ### Reset Password with OTP
 To reset the user's password with OTP, use the `emailOtp.requestPasswordReset()` method to send a "forget-password" OTP to the user's email address.
 
@@ -440,7 +442,7 @@ type resetPasswordEmailOTP = {
 }
 ```
 
-If the new password is rejected, for example by the [Have I Been Pwned](/docs/plugins/have-i-been-pwned) plugin, the OTP isn't consumed and can be used again. If a later step of the reset fails, such as revoking sessions or saving the password, the OTP stays usable only when transactions are enabled for your database adapter and verification values are stored in the database. That is the default without secondary storage; with [secondary storage](/docs/concepts/database#secondary-storage), set [`verification.storeInDatabase: true`](/docs/reference/options#verification). A wrong OTP still counts toward [`allowedAttempts`](#options).
+If the new password is rejected, the user can try again with the same OTP. If the reset fails after that, they may need a new one. See [Failed Password Resets](/docs/authentication/email-password#failed-password-resets).
 
 ## ### Change Email with OTP
 To allow users to change their email with OTP, first enable the `changeEmail` feature, which is disabled by default. Set `changeEmail.enabled` to `true`:

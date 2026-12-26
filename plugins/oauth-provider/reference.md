@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/oauth-provider/reference
 title: "Reference"
 description: ""
-access_date: 2026-12-17T09:55:35.868Z
-current_date: 2026-12-17T09:55:35.868Z
+access_date: 2026-12-26T12:17:31.157Z
+current_date: 2026-12-26T12:17:31.157Z
 ---
 
 OAuth provider options, endpoints, errors, rate limits, extensions, and database schema.
@@ -201,6 +201,10 @@ Refresh token lifetime in seconds. Defaults to `2592000`. Each refresh starts a 
 `codeExpiresIn` `number`
 
 Authorization code lifetime in seconds. Defaults to `600`.
+
+`signedQueryExpiresIn` `number`
+
+Lifetime in seconds of the [signed query](https://better-auth.com/docs/plugins/oauth-provider/sign-in-flow#how-the-redirect-works) sent to your login and consent pages. Defaults to `codeExpiresIn`.
 
 `scopeExpirations` `Record<scope, number | string | Date>`
 

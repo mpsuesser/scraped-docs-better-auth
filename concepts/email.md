@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/concepts/email
 title: "Email"
 description: ""
-access_date: 2026-12-14T23:12:49.436Z
-current_date: 2026-12-14T23:12:49.436Z
+access_date: 2026-12-26T12:17:31.157Z
+current_date: 2026-12-26T12:17:31.157Z
 ---
 
 # Email (/docs/concepts/email)
@@ -27,6 +27,7 @@ For example, you might consider the following email provider:
 * [Sendora](https://sendora.se/docs/sending#send-from-better-auth)
 * [MailChannels](https://docs.mailchannels.com/email-api/integrations/better-auth)
 * [Loops](https://loops.so/docs/integrations/better-auth)
+* [SendLayer](https://developers.sendlayer.com/guides/auth/better-auth)
 
 ## ## Email Verification
 Email verification is a security feature that ensures users provide a valid email address. It helps prevent spam and abuse by confirming that the email address belongs to the user. In this guide, you'll get a walk through of how to implement token based email verification in your app.

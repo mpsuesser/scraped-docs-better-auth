@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/oauth-provider/tokens
 title: "Tokens"
 description: ""
-access_date: 2026-12-14T22:13:23.764Z
-current_date: 2026-12-14T22:13:23.764Z
+access_date: 2026-12-26T12:17:31.157Z
+current_date: 2026-12-26T12:17:31.157Z
 ---
 
 # Tokens, scopes, and resources (/docs/plugins/oauth-provider/tokens)
@@ -124,6 +124,7 @@ All values are in seconds.
 | `idTokenExpiresIn`        | `36000` (10 hours)  | ID tokens                               |
 | `refreshTokenExpiresIn`   | `2592000` (30 days) | Refresh tokens                          |
 | `codeExpiresIn`           | `600` (10 minutes)  | Authorization codes                     |
+| `signedQueryExpiresIn`    | `codeExpiresIn`     | Signed queries sent to your pages       |
 | `assertionMaxLifetime`    | `300` (5 minutes)   | `private_key_jwt` client assertions     |
 
 A refresh token's lifetime restarts at each refresh: the replacement token gets a new `refreshTokenExpiresIn` window. A client that refreshes regularly therefore keeps its grant indefinitely. To end a grant, [revoke](#revocation) the refresh token. Deleting the user's [consent](/docs/plugins/oauth-provider/sign-in-flow#manage-consents) does not revoke tokens already issued.

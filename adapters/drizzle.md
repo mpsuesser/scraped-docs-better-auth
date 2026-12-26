@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/adapters/drizzle
 title: "Drizzle"
 description: ""
-access_date: 2026-12-18T18:28:42.936Z
-current_date: 2026-12-18T18:28:42.936Z
+access_date: 2026-12-26T12:17:31.157Z
+current_date: 2026-12-26T12:17:31.157Z
 ---
 
 Integrate Better Auth with Drizzle ORM.
@@ -124,6 +124,21 @@ export const testsRelations = relations(tests, ({ one }) => ({
 ```
 
 Do not keep both singular and plural aliases for the same foreign key (for example, both `user` and `users`). Drizzle treats those as separate relations and cannot infer which reverse relation a join should use.
+
+## Transactions
+
+[Transactions](https://better-auth.com/docs/concepts/database#transactions) are off by default. Check that your database and driver support interactive transactions, then set `transaction` to `true`:
+
+```
+export const auth = betterAuth({
+  database: drizzleAdapter(db, {
+    provider: "pg",
+    transaction: true, 
+  }),
+});
+```
+
+Cloudflare D1 doesn't support interactive transactions, so leave this off there.
 
 ## Modifying Table Names
 

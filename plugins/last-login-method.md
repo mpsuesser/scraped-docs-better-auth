@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/last-login-method
 title: "Last Login Method"
 description: ""
-access_date: 2026-10-15T16:01:42.850Z
-current_date: 2026-10-15T16:01:42.850Z
+access_date: 2026-12-26T12:17:31.157Z
+current_date: 2026-12-26T12:17:31.157Z
 ---
 
 The last login method plugin tracks the most recent authentication method used by users (email, OAuth providers, etc.). This enables you to display helpful indicators on login pages, such as "Last signed in with Google" or prioritize certain login methods based on user preferences.
@@ -381,6 +381,8 @@ The plugin automatically detects the method from these endpoints:
 - `/passkey/verify-authentication` - Passkey sign in, recorded as `"passkey"`
 - `/magic-link/verify` - Magic link sign in, recorded as `"magic-link"`
 - `/sign-in/email-otp` - Email OTP sign in, recorded as `"email-otp"`
+- `/sign-in/username` - Username sign in, recorded as `"username"`
+- `/sign-in/phone-number` - Phone number sign in, recorded as `"phone-number"`
 
 ## Cross-Domain Support
 
@@ -480,7 +482,7 @@ When using Better Auth with Expo, make sure to import the client plugin from `@b
 
 ```
 import { createAuthClient } from "better-auth/react"
-import { expoClient } from "@better-auth/expo"
+import { expoClient } from "@better-auth/expo/client"
 import { lastLoginMethodClient } from "@better-auth/expo/plugins"
 import * as SecureStore from "expo-secure-store"
 
@@ -493,7 +495,7 @@ export const authClient = createAuthClient({
     }),
     lastLoginMethodClient({
       storagePrefix: "myapp",
-      storage: SecureStorage,
+      storage: SecureStore,
     })
   ]
 })

@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/dub
 title: "Dub"
 description: ""
-access_date: 2026-09-09T08:40:45.062Z
-current_date: 2026-09-09T08:40:45.062Z
+access_date: 2026-12-26T12:17:31.157Z
+current_date: 2026-12-26T12:17:31.157Z
 ---
 
 # Dub (/docs/plugins/dub)
@@ -85,7 +85,7 @@ Add the plugin to your auth config:
 ```ts title="auth.ts"
 import { betterAuth } from "better-auth"
 import { dubAnalytics } from "@dub/better-auth"
-import { dub } from "dub"
+import { Dub } from "dub"
 
 export const auth = betterAuth({
     plugins: [

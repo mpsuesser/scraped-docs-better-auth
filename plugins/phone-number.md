@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/phone-number
 title: "Phone Number"
 description: ""
-access_date: 2026-12-14T22:13:23.764Z
-current_date: 2026-12-14T22:13:23.764Z
+access_date: 2026-12-26T12:17:31.157Z
+current_date: 2026-12-26T12:17:31.157Z
 ---
 
 Phone number plugin
@@ -288,9 +288,9 @@ The phone number to the account which intends to reset the password for.
 
 The new password.
 
-If the new password is rejected, for example by the [Have I Been Pwned](https://better-auth.com/docs/plugins/have-i-been-pwned) plugin, the OTP isn't consumed and can be used again. If a later step of the reset fails, such as revoking sessions or saving the password, the OTP stays usable only when transactions are enabled for your database adapter and verification values are stored in the database. That is the default without secondary storage; with [secondary storage](https://better-auth.com/docs/concepts/database#secondary-storage), set [`verification.storeInDatabase: true`](https://better-auth.com/docs/reference/options#verification). A wrong OTP still counts toward `allowedAttempts`.
+If the new password is rejected, the user can try again with the same OTP. If the reset fails after that, they may need a new one. See [Failed Password Resets](https://better-auth.com/docs/authentication/email-password#failed-password-resets).
 
-With a custom [`verifyOTP`](#verifyotp), your provider checks the code and usually spends it, so these guarantees don't apply. A password that is too short or too long is rejected before the provider is called, but a password rejected later, for example by Have I Been Pwned, has already spent the code, and the user needs to request a new one.
+With a custom [`verifyOTP`](#verifyotp), your provider usually spends the code when it checks it. If the reset fails after that for any reason, the user needs a new code.
 
 ## Options
 
