@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/infrastructure/services/email
 title: "Email"
 description: ""
-access_date: 2026-12-28T22:11:57.926Z
-current_date: 2026-12-28T22:11:57.926Z
+access_date: 2026-12-29T20:13:02.608Z
+current_date: 2026-12-29T20:13:02.608Z
 ---
 
 Better Auth Infrastructure provides a managed transactional email service with pre-built templates for common authentication flows. Send verification emails, password resets, invitations, and more without managing email infrastructure.
@@ -550,6 +550,7 @@ See [Error codes](#error-codes) for the full list, including platform and provid
 | `INVALID_API_KEY` | API key is invalid or does not match a project |
 | `API_KEY_LOOKUP_UNAVAILABLE` | Temporary failure validating the API key — retry later |
 | `EMAIL_DISABLED` | Email is not enabled for the project |
+| `EMAIL_PROVIDER_NOT_CONFIGURED` | Custom email provider is selected but credentials or from-address are incomplete |
 | `PLAN_UPGRADE_REQUIRED` | Plan does not include transactional email |
 | `VALIDATION_ERROR` | Request body failed validation |
 | `TEMPLATE_NOT_FOUND` | Unknown template id |
