@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/plugins/community-plugins
 title: "Community Plugins"
 description: ""
-access_date: 2026-12-21T15:06:02.703Z
-current_date: 2026-12-21T15:06:02.703Z
+access_date: 2026-12-29T08:17:03.100Z
+current_date: 2026-12-29T08:17:03.100Z
 ---
 
 Community-built plugins that extend Better Auth.
@@ -16,7 +16,7 @@ To create your own custom plugin, get started by reading our [Create your first 
 
 ## Browse Community Plugins
 
-Showing 62 of 62 plugins
+Showing 63 of 63 plugins
 
 |  | Description |
 | --- | --- |
@@ -82,3 +82,4 @@ Showing 62 of 62 plugins
 | [@rolebook/better-auth](https://github.com/rolebook-authz/rolebook/tree/main/packages/better-auth)    [![Rolebook](https://github.com/rolebook-authz.png) Rolebook](https://github.com/rolebook-authz) | Authorization for Better Auth applications. Role-based and attribute-based permissions, resource sharing and invitations, with data stored in your own database. |
 | [better-nudge](https://github.com/Benoitded/better-nudge)    [![Benoitded](https://github.com/Benoitded.png) Benoitded](https://github.com/Benoitded) | Reminder email sequences written in code, with a dry run by default, one-click unsubscribe, email preferences, and an admin to preview and switch them live. |
 | [@studid/better-auth-studid](https://github.com/andrwagn/better-auth-studid)    [![Studid](https://github.com/andrwagn.png) Studid](https://github.com/andrwagn) | Sign in with your university. Users log in with their own university account (SAML, eduGAIN, thousands of institutions); the user record gets the institution, the roles (student, staff, faculty) and a stable anonymous ID. |
+| [@refgrow/better-auth](https://github.com/refgrow/better-auth)    [![Refgrow](https://github.com/refgrow.png) Refgrow](https://github.com/refgrow) | Affiliate and referral tracking with Refgrow. Links each new user to the partner who sent them, on every sign-up method, and gives you the partner's code for your checkout. |

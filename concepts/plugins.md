@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/concepts/plugins
 title: "Plugins"
 description: ""
-access_date: 2026-12-22T06:20:10.875Z
-current_date: 2026-12-22T06:20:10.875Z
+access_date: 2026-12-29T08:17:03.100Z
+current_date: 2026-12-29T08:17:03.100Z
 ---
 
 Learn how to use and create Better Auth plugins, including defining endpoints, schemas, hooks, middleware, rate limits, trusted origins, and building client plugins with custom actions and atoms.
@@ -399,7 +399,7 @@ const myPlugin = () => {
                 pathMatcher: (path) => {
                     return path === "/my-plugin/hello-world"
                 },
-                limit: 10,
+                max: 10,
                 window: 60,
             }
         ]
@@ -419,9 +419,11 @@ import * as z from "zod"
 const myPlugin = () => {
     return {
         id: "my-plugin",
-        trustedOrigins: [
-            "http://trusted.com"
-        ],
+        init: () => ({
+            options: {
+                trustedOrigins: ["http://trusted.com"],
+            },
+        }),
         endpoints: {
             getTrustedHelloWorld: createAuthEndpoint("/my-plugin/hello-world", {
                 method: "GET",

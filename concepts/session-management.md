@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/concepts/session-management
 title: "Session Management"
 description: ""
-access_date: 2026-12-14T22:13:23.764Z
-current_date: 2026-12-14T22:13:23.764Z
+access_date: 2026-12-29T08:17:03.100Z
+current_date: 2026-12-29T08:17:03.100Z
 ---
 
 # Session Management (/docs/concepts/session-management)
@@ -493,7 +493,7 @@ import { customSession } from "better-auth/plugins";
 export const auth = betterAuth({
     plugins: [
         customSession(async ({ user, session }) => {
-            const roles = findUserRoles(session.session.userId);
+            const roles = findUserRoles(session.userId);
             return {
                 roles,
                 user: {

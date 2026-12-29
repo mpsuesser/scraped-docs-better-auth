@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/concepts/database
 title: "Database"
 description: ""
-access_date: 2026-12-26T12:17:31.157Z
-current_date: 2026-12-26T12:17:31.157Z
+access_date: 2026-12-29T08:17:03.100Z
+current_date: 2026-12-29T08:17:03.100Z
 ---
 
 Learn about database adapters, migrations, secondary storage with Redis, core schema (user, session, account, verification), custom tables, extending schemas, ID generation, database hooks, and plugin schemas.
@@ -941,10 +941,10 @@ export const auth = betterAuth({
       update: {
         before: async (data, ctx) => {
           // You can access the session from the context object.
-          if (ctx.context.session) {
+          if (ctx?.context.session) {
             console.log(
               "User update initiated by:",
-              ctx.context.session.userId
+              ctx.context.session.session.userId
             );
           }
           return { data };
