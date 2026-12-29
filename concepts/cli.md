@@ -2,8 +2,8 @@
 url: https://better-auth.com/llms.txt/docs/concepts/cli
 title: "Cli"
 description: ""
-access_date: 2026-11-06T22:03:33.471Z
-current_date: 2026-11-06T22:03:33.471Z
+access_date: 2026-12-29T07:51:49.122Z
+current_date: 2026-12-29T07:51:49.122Z
 ---
 
 Learn about the Better Auth CLI commands for generating, migrating, and checking database schemas, creating initial admins, initializing projects, generating secret keys, and gathering diagnostic info.
@@ -100,6 +100,12 @@ Both `check` and `check schema` accept:
 
 - `-c, --cwd` - The working directory. Defaults to the current directory.
 - `--config` - The path to your Better Auth config file. By default, the CLI searches the usual config locations.
+
+### Exit codes
+
+- `0` - All checks passed.
+- `1` - Schema mismatch found.
+- `2` - Invalid working directory, config load failure, unavailable adapter, or if the check itself fails.
 
 ## Create Admin
 
